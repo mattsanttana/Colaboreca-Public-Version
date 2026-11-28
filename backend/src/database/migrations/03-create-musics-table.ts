@@ -4,9 +4,9 @@ import { IMusic } from '../../interfaces/musics/IMusic';
 // Migration de criação da tabela de músicas
 export default {
   // Função de criação da tabela
-  up(queryInterface: QueryInterface) {
+  up( queryInterface: QueryInterface ) {
     // Cria a tabela de músicas
-    return queryInterface.createTable<Model<IMusic>>('musics', {
+    return queryInterface.createTable<Model<IMusic>>( 'musics', {
       id: {
         type: DataTypes.INTEGER, // Tipo inteiro
         autoIncrement: true, // Auto incremento
@@ -55,11 +55,11 @@ export default {
         allowNull: false, // Não pode ser nulo
         field: 'points_apllied', // Nome da coluna no banco de dados
       },
-    });
+    } );
   },
 
   // Função de remoção da tabela
-  down(queryInterface: QueryInterface) {
-    return queryInterface.dropTable('musics')
-  }
+  down( queryInterface: QueryInterface ) {
+    return queryInterface.dropTable( 'musics' );
+  },
 };

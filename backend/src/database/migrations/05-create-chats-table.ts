@@ -4,9 +4,9 @@ import { IChat } from '../../interfaces/chats/IChat';
 // Migration de criação da tabela de chats
 export default {
   // Função de criação da tabela
-  up(queryInterface: QueryInterface) {
+  up( queryInterface: QueryInterface ) {
     // Cria a tabela de chats
-    return queryInterface.createTable<Model<IChat>>('chats', {
+    return queryInterface.createTable<Model<IChat>>( 'chats', {
       // Coluna de id
       id: {
         type: DataTypes.INTEGER, // Tipo inteiro
@@ -20,12 +20,12 @@ export default {
         allowNull: false, // Não pode ser nulo
         field: 'track_id', // Nome da coluna no banco de dados
       },
-    });
+    } );
   },
 
   // Função de remoção da tabela
-  down(queryInterface: QueryInterface) {
+  down( queryInterface: QueryInterface ) {
     // Remove a tabela de chats
-    return queryInterface.dropTable('chats')
-  }
+    return queryInterface.dropTable( 'chats' );
+  },
 };

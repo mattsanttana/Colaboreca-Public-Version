@@ -1,20 +1,27 @@
 import {
   DataTypes,
+  CreationOptional,
   InferAttributes,
   InferCreationAttributes,
   Model,
 } from 'sequelize';
 import db from '.';
+import { IMessageReaction } from '../../interfaces/messages/IMessageReaction';
 
 class SequelizeMessageReaction extends Model<
-  InferAttributes<SequelizeMessageReaction>,
-  InferCreationAttributes<SequelizeMessageReaction>
-> {
-  declare id?: number;
+InferAttributes<SequelizeMessageReaction>,
+InferCreationAttributes<SequelizeMessageReaction>
+> implements IMessageReaction {
+  declare id: CreationOptional<number>;
+
   declare messageId: number;
+
   declare djId: number;
+
   declare emoji: string;
+
   declare createdAt: Date;
+
   declare read: boolean;
 }
 
@@ -37,7 +44,7 @@ SequelizeMessageReaction.init(
       field: 'dj_id',
     },
     emoji: {
-      type: DataTypes.STRING(32),
+      type: DataTypes.STRING( 32 ),
       allowNull: false,
     },
     createdAt: {
@@ -59,11 +66,11 @@ SequelizeMessageReaction.init(
     indexes: [
       {
         unique: true,
-        fields: ['message_id', 'dj_id', 'emoji'],
+        fields: [ 'message_id', 'dj_id', 'emoji' ],
         name: 'unique_message_reaction_per_dj',
       },
     ],
-  }
+  },
 );
 
 export default SequelizeMessageReaction;

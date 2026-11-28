@@ -6,26 +6,43 @@ import SequelizeMessageReaction from './SequelizeMessageReaction';
 
 // Classe responsável pela criação do modelo de mensagem
 class SequelizeMessage extends Model<
-  InferAttributes<SequelizeMessage>,
-  InferCreationAttributes<SequelizeMessage>
+InferAttributes<SequelizeMessage>,
+InferCreationAttributes<SequelizeMessage>
 > {
-  declare id?: number; // ID da mensagem
+  declare id: CreationOptional<number>; // ID da mensagem
+
   declare chatId?: number | null; // ID do chat
+
   declare trackId: number; // ID da pista
+
   declare djId: number; // ID do DJ
+
   declare receiveDJId?: number | null; // ID do DJ que recebeu a mensagem
+
   declare message: string; // Mensagem
+
   declare previousMessage?: string | null;
+
   declare editedAt?: Date | null;
+
   declare createdAt: Date; // Data de criação
+
   declare read?: boolean; // Mensagem lida
+
   declare isReply?: boolean; // Mensagem de resposta
+
   declare replyTo?: number | null; // ID da mensagem respondida
+
   declare deletedAt?: Date | null;
+
   declare deletedByDJId?: number | null;
+
   declare deletedByModeration: CreationOptional<boolean>;
+
   declare dj?: NonAttribute<SequelizeDJ>; // DJ que enviou a mensagem
+
   declare receiveDJ?: NonAttribute<SequelizeDJ | null>; // DJ que recebeu a mensagem
+
   declare reactions?: NonAttribute<SequelizeMessageReaction[]>;
 }
 
@@ -127,50 +144,50 @@ SequelizeMessage.init(
     sequelize: db, // Conexão com o banco de dados
     tableName: 'messages', // Nome da tabela
     timestamps: false, // Não utiliza timestamps
-  }
+  },
 );
 
 // Associações entre as tabelas de mensagem e chat
-SequelizeChat.hasMany(SequelizeMessage, {
+SequelizeChat.hasMany( SequelizeMessage, {
   foreignKey: 'chatId', // Chave estrangeira
   as: 'chatMessages', // Lista de mensagens associadas a um chat específico
-});
+} );
 
-SequelizeMessage.belongsTo(SequelizeChat, {
+SequelizeMessage.belongsTo( SequelizeChat, {
   foreignKey: 'chatId', // Chave estrangeira
   as: 'chat', // Associação para identificar o chat associado à mensagem
-});
+} );
 
 // Associações entre as tabelas de mensagem e DJs
-SequelizeDJ.hasMany(SequelizeMessage, {
+SequelizeDJ.hasMany( SequelizeMessage, {
   foreignKey: 'djId', // Chave estrangeira
   as: 'djMessages', // Lista de mensagens associadas a um DJ específico
-});
+} );
 
-SequelizeMessage.belongsTo(SequelizeDJ, {
+SequelizeMessage.belongsTo( SequelizeDJ, {
   foreignKey: 'djId', // Chave estrangeira
   as: 'dj', // Associação para identificar o DJ associado à mensagem
-});
+} );
 
-SequelizeDJ.hasMany(SequelizeMessage, {
+SequelizeDJ.hasMany( SequelizeMessage, {
   foreignKey: 'receiveDJId', // Chave estrangeira do destinatário
   as: 'receivedMessages', // Mensagens recebidas pelo DJ
-});
+} );
 
-SequelizeMessage.belongsTo(SequelizeDJ, {
+SequelizeMessage.belongsTo( SequelizeDJ, {
   foreignKey: 'receiveDJId', // Chave estrangeira do destinatário
   as: 'receiveDJ', // DJ que recebeu a mensagem
-});
+} );
 
-SequelizeMessage.hasMany(SequelizeMessageReaction, {
+SequelizeMessage.hasMany( SequelizeMessageReaction, {
   foreignKey: 'messageId',
   as: 'reactions',
   onDelete: 'CASCADE',
-});
+} );
 
-SequelizeMessageReaction.belongsTo(SequelizeMessage, {
+SequelizeMessageReaction.belongsTo( SequelizeMessage, {
   foreignKey: 'messageId',
   as: 'message',
-});
+} );
 
 export default SequelizeMessage;

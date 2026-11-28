@@ -1,4 +1,4 @@
-import { Identifiable } from '..';
+import { Identifiable } from '../../types/shared/Common';
 
 // Interface do modelo de DJ
 export interface IDJ extends Identifiable {

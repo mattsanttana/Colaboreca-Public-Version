@@ -1,6 +1,5 @@
-import { Identifiable } from "..";
-
-export type Vote = 'very_good' | 'good' | 'normal' | 'bad' | 'very_bad'; // Tipos de votos
+import { Identifiable } from '../../types/shared/Common';
+import type { Vote } from '../../types/votes/Vote';
 
 // Interface do modelo de voto
 export interface IVote extends Identifiable {

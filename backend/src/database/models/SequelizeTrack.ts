@@ -1,21 +1,29 @@
 import {
-  DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional
+  DataTypes, Model, InferAttributes, InferCreationAttributes, CreationOptional,
 } from 'sequelize';
 import db from '.';
 
 // Classe responsável pela criação do modelo da pista
 class SequelizeTrack extends Model<
-  InferAttributes<SequelizeTrack>,
-  InferCreationAttributes<SequelizeTrack>
+InferAttributes<SequelizeTrack>,
+InferCreationAttributes<SequelizeTrack>
 > {
   declare id: number; // ID da pista
+
   declare ownerDjId: CreationOptional<number | null>; // ID do DJ dono da pista
+
   declare trackName: string; // Nome da pista
+
   declare spotifyToken: string; // Token do Spotify
+
   declare queueOpen: CreationOptional<boolean>; // Se a fila está aberta ou não
+
   declare maxSongsPerDJ: CreationOptional<number>; // Número máximo de músicas por DJ
+
   declare veryBadVotesToSkip: CreationOptional<number>; // Número de votos negativos para pular a música
+
   declare createdAt: Date; // Data de criação
+
   declare updatedAt: Date; // Data de atualização
 }
 
@@ -40,7 +48,7 @@ SequelizeTrack.init(
       field: 'track_name', // Nome da coluna no banco de dados
     },
     // Coluna de token do Spotify
-    spotifyToken: DataTypes.STRING(400), // Tipo string com 400 caracteres
+    spotifyToken: DataTypes.STRING( 400 ), // Tipo string com 400 caracteres
     queueOpen: {
       type: DataTypes.BOOLEAN, // Tipo booleano
       allowNull: false, // Não pode ser nulo
@@ -76,6 +84,6 @@ SequelizeTrack.init(
     sequelize: db, // Conexão com o banco de dados
     tableName: 'tracks', // Nome da tabela
     timestamps: false, // Não cria as colunas `createdAt` e `updatedAt`
-  });
+  } );
 
 export default SequelizeTrack;

@@ -1,5 +1,6 @@
+import type { RankingProps } from '../../types/components/Ranking';
 import '../../styles/ranking/Ranking.css';
-import { lazy, Suspense, } from 'react';
+import { lazy, Suspense } from 'react';
 import { Container, Col, Row, Card, OverlayTrigger, Tooltip, Spinner, Image } from 'react-bootstrap';
 import { FaQuestionCircle } from 'react-icons/fa';
 import { connect } from 'react-redux';
@@ -8,26 +9,22 @@ import Menu from '../shared/Menu';
 import Podium from './Podium';
 import { logo } from '../../assets/images/characterPath';
 import { RootState } from '../../redux/store';
-import useFetchTrackData from '../../utils/useFetchTrackData';
-import useFetchPlaybackData from '../../utils/useFetchPlaybackData';
-import useMenu from '../../utils/useMenu';
+import useFetchTrackData from '../../utils/tracks/useFetchTrackData';
+import useFetchPlaybackData from '../../utils/playback/useFetchPlaybackData';
+import useMenu from '../../utils/shared/useMenu';
 import RankingTable from './RankingTable';
 
 // Componentes que não precisam ser carregados inicialmente
-const MessagePopup = lazy(() => import('../shared/MessagePopup'));
-const RankingChangePopup = lazy(() => import('./RankingChangePopup'));
-const VotePopup = lazy(() => import('../djs/VotePopup'));
+const MessagePopup = lazy( () => import( '../shared/MessagePopup' ) );
+const RankingChangePopup = lazy( () => import( './RankingChangePopup' ) );
+const VotePopup = lazy( () => import( '../djs/VotePopup' ) );
 
-interface Props {
-  token: string;
-}
-
-const Ranking: React.FC<Props> = ({ token }) => {
+const Ranking: React.FC<RankingProps> = ( { token } ) => {
   // Hook personalizado para buscar dados da pista
   const {
     dj, djs, globalPreviousRanking, ownerDJId, popupMessageData, previousRanking, setPopupMessageData,
-    queueSettings, refreshTrackSettings, setQueueSettings, setShowRankingChangePopup, setTrackName, showRankingChangePopup, trackId, trackName
-  } = useFetchTrackData(token);
+    queueSettings, refreshTrackSettings, setQueueSettings, setShowRankingChangePopup, setTrackName, showRankingChangePopup, trackId, trackName,
+  } = useFetchTrackData( token );
 
   // Hook personalizado para buscar dados de reprodução
   const {
@@ -45,28 +42,28 @@ const Ranking: React.FC<Props> = ({ token }) => {
     >
       { /* Caso o popup tenha que ser aberto e ainda não tiver carregado renderizar um spinner */ }
       <Suspense fallback={ <Spinner /> }>
-        {/* Popup de mensagem */ }
+        { /* Popup de mensagem */ }
         <MessagePopup
           data={ popupMessageData } // Dados da mensagem
-          onHide={ () => setPopupMessageData({ ...popupMessageData, show: false }) } // Função para fechar o popup
+          onHide={ () => setPopupMessageData( { ...popupMessageData, show: false } ) } // Função para fechar o popup
         />
-          { /* Popup de alteração de ranking */ }
-          <RankingChangePopup
-            currentRanking={ djs } // Envia o ranking atual como prop
-            dj={ dj } // Envia o DJ atual como prop
-            ownerDJId={ ownerDJId }
-            onHide={ () => setShowRankingChangePopup(false) } // Função para fechar o popup
-            previousRanking={ previousRanking } // Envia o ranking anterior como prop
-            show={ showRankingChangePopup } // Envia o estado do popup como prop
-            trackName={ trackName } // Nome da pista
-          />
-          { /* Popup de votação */ }
-          <VotePopup
-            djPlayingNow={ djPlayingNow } // Envia o DJ que está tocando a música atual como prop
-            onHide={ () => setShowVotePopup(false) } // Função para fechar o popup
-            playingNow={ playingNow } // Envia o estado de reprodução como prop
-            show={ showVotePopup } // Envia o estado do popup como prop
-          />
+        { /* Popup de alteração de ranking */ }
+        <RankingChangePopup
+          currentRanking={ djs } // Envia o ranking atual como prop
+          dj={ dj } // Envia o DJ atual como prop
+          ownerDJId={ ownerDJId }
+          onHide={ () => setShowRankingChangePopup( false ) } // Função para fechar o popup
+          previousRanking={ previousRanking } // Envia o ranking anterior como prop
+          show={ showRankingChangePopup } // Envia o estado do popup como prop
+          trackName={ trackName } // Nome da pista
+        />
+        { /* Popup de votação */ }
+        <VotePopup
+          djPlayingNow={ djPlayingNow } // Envia o DJ que está tocando a música atual como prop
+          onHide={ () => setShowVotePopup( false ) } // Função para fechar o popup
+          playingNow={ playingNow } // Envia o estado de reprodução como prop
+          show={ showVotePopup } // Envia o estado do popup como prop
+        />
       </Suspense>
       { isLoading ? (
         <Container
@@ -107,7 +104,7 @@ const Ranking: React.FC<Props> = ({ token }) => {
                 currentRanking={ djs } // Envia o ranking atual como prop
                 dj={ dj } // Envia o DJ atual como prop
                 previousRanking={ globalPreviousRanking } // Envia o ranking anterior como prop
-                trackId={ Number(trackId) } // Envia o ID da pista como prop
+                trackId={ Number( trackId ) } // Envia o ID da pista como prop
               />
             </Col>
             <Col className='py-4 ranking-main-column'>
@@ -139,15 +136,15 @@ const Ranking: React.FC<Props> = ({ token }) => {
                   >
                     { /* Ícone de ajuda com tooltip */ }
                     <span className='ranking-help'>
-                      <FaQuestionCircle className="ranking-faquestioncircle" /> {/* Ícone de ajuda*/ }
+                      <FaQuestionCircle className='ranking-faquestioncircle' /> { /* Ícone de ajuda*/ }
                     </span>
                   </OverlayTrigger>
                   <div className='ranking-table-scroll'>
                     { /* Caso não haja DJs na sala, exibe uma mensagem */ }
                     { djs?.length === 0 ? (
                       <Card.Text>Nenhum DJ entrou na sala.</Card.Text>
-                    ) : (    
-                      // Caso contrário, exibe a tabela com os DJs      
+                    ) : (
+                      // Caso contrário, exibe a tabela com os DJs
                       <RankingTable
                         dj={ dj }
                         currentRanking={ djs } // Envia o ranking atual como prop
@@ -155,23 +152,23 @@ const Ranking: React.FC<Props> = ({ token }) => {
                         previousRanking={ globalPreviousRanking } // Envia o ranking anterior como prop
                         trackToken={ token } // Envia o token da pista como prop
                       />
-                    )}
+                    ) }
                   </div>
                 </Card.Body>
               </Card>
             </Col>
           </Row>
         </Container>
-      )}
+      ) }
     </Container>
   );
 };
 
 // Mapeia o estado do Redux para as props do componente Ranking
-const mapStateToProps = (state: RootState) => ({
+const mapStateToProps = ( state: RootState ) => ( {
   token: state.reducer.token, // Token do DJ
-});
+} );
 
-const RankingConnected = connect(mapStateToProps)(Ranking); // Conecta o componente Ranking ao Redux
+const RankingConnected = connect( mapStateToProps )( Ranking ); // Conecta o componente Ranking ao Redux
 
 export default RankingConnected; // Exporta o componente conectado ao Redux

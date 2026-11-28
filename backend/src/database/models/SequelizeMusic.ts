@@ -1,21 +1,28 @@
-import { DataTypes, InferAttributes, InferCreationAttributes, Model } from 'sequelize';
+import { CreationOptional, DataTypes, InferAttributes, InferCreationAttributes, Model } from 'sequelize';
 import db from '.';
 import SequelizeDJ from './SequelizeDJ';
 import SequelizeTrack from './SequelizeTrack';
 
 // Classe responsável pela criação do modelo de música
 class SequelizeMusic extends Model<
-  InferAttributes<SequelizeMusic>,
-  InferCreationAttributes<SequelizeMusic>
+InferAttributes<SequelizeMusic>,
+InferCreationAttributes<SequelizeMusic>
 > {
-  declare id?: number; // ID da música
+  declare id: CreationOptional<number>; // ID da música
+
   declare cover: string; // Capa da música
+
   declare name: string; // Nome da música
+
   declare artists: string; // Artistas da música
+
   declare musicURI: string; // URI da música
+
   declare djId: number; // ID do DJ
+
   declare trackId: number; // ID da pista
-  declare pointsApllied?: boolean; // Pontos aplicados
+
+  declare pointsApllied: CreationOptional<boolean>; // Pontos aplicados
 }
 
 // Inicialização do modelo de música
@@ -77,29 +84,29 @@ SequelizeMusic.init(
     sequelize: db, // Conexão com o banco de dados
     modelName: 'musics', // Nome do modelo
     timestamps: false, // Não cria colunas de data de criação/atualização
-  }
+  },
 );
 
 // Associação entre as tabelas de músicas e DJs
-SequelizeDJ.hasMany(SequelizeMusic, {
+SequelizeDJ.hasMany( SequelizeMusic, {
   foreignKey: 'djId',
   as: 'colaborecaQueue',
-});
+} );
 
-SequelizeMusic.belongsTo(SequelizeDJ, {
+SequelizeMusic.belongsTo( SequelizeDJ, {
   foreignKey: 'djId',
   as: 'dj',
-});
+} );
 
 // Associação entre músicas e pistas
-SequelizeTrack.hasMany(SequelizeMusic, {
+SequelizeTrack.hasMany( SequelizeMusic, {
   foreignKey: 'trackId',
   as: 'colaborecaQueue',
-});
+} );
 
-SequelizeMusic.belongsTo(SequelizeTrack, {
+SequelizeMusic.belongsTo( SequelizeTrack, {
   foreignKey: 'trackId',
   as: 'track',
-});
+} );
 
 export default SequelizeMusic;

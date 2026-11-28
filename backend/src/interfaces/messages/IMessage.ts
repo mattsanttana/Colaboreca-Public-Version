@@ -1,4 +1,4 @@
-import { Identifiable } from "..";
+import { Identifiable } from '../../types/shared/Common';
 
 // Interface do modelo de mensagem
 export interface IMessage extends Identifiable {

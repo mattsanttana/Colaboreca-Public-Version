@@ -1,3 +1,4 @@
+import type { TrackProps } from '../../types/components/Tracks';
 import '../../styles/tracks/Track.css';
 import { lazy, Suspense } from 'react';
 import { Col, Container, Image, Row, Spinner } from 'react-bootstrap';
@@ -10,38 +11,34 @@ import Podium from '../ranking/Podium';
 import QueuePreview from '../queue/QueuePreview';
 import { logo } from '../../assets/images/characterPath';
 import { RootState } from '../../redux/store';
-import useFetchPlaybackData from '../../utils/useFetchPlaybackData';
-import useFetchTrackData from '../../utils/useFetchTrackData';
-import useMenu from '../../utils/useMenu';
-import useQueue from '../../utils/useQueue';
+import useFetchPlaybackData from '../../utils/playback/useFetchPlaybackData';
+import useFetchTrackData from '../../utils/tracks/useFetchTrackData';
+import useMenu from '../../utils/shared/useMenu';
+import useQueue from '../../utils/queue/useQueue';
 
 // Componentes que não precisam ser carregados inicialmente
-const MessagePopup = lazy(() => import('../shared/MessagePopup'));
-const RankingChangePopup = lazy(() => import('../ranking/RankingChangePopup'));
-const VotePopup = lazy(() => import('../djs/VotePopup'));
+const MessagePopup = lazy( () => import( '../shared/MessagePopup' ) );
+const RankingChangePopup = lazy( () => import( '../ranking/RankingChangePopup' ) );
+const VotePopup = lazy( () => import( '../djs/VotePopup' ) );
 
 // Props recebidas pelo redux
-interface Props {
-  token: string; // Token do DJ
-}
-
 // Componente principal da página de pista
-const Track: React.FC<Props> = ({ token }) => {
+const Track: React.FC<TrackProps> = ( { token } ) => {
   const navigate = useNavigate(); // Hook para navegação
 
   // Hook personalizado para buscar dados da pista
   const {
     dj, djs, globalPreviousRanking, popupMessageData, previousRanking, setPopupMessageData, ownerDJId,
-    queueSettings, refreshTrackSettings, setShowRankingChangePopup, setQueueSettings, setTrackName, showRankingChangePopup, trackName, trackId
-  } = useFetchTrackData(token);
+    queueSettings, refreshTrackSettings, setShowRankingChangePopup, setQueueSettings, setTrackName, showRankingChangePopup, trackName, trackId,
+  } = useFetchTrackData( token );
 
   // Hook personalizado para buscar dados de reproduçãos
   const {
     djPlayingNow, isLoading, playingNow, setShowVotePopup, showVotePopup, initialVoteCounts,
-    cardVisible, displayVoteCounts
+    cardVisible, displayVoteCounts,
   } = useFetchPlaybackData();
 
-  const { queue, isLoadingQueue } = useQueue()
+  const { queue, isLoadingQueue } = useQueue();
 
   const { isMenuOpen, handleTouchEnd, handleTouchMove, handleTouchStart, setIsMenuOpen } = useMenu(); // Hook personalizado para lidar com o menu
 
@@ -56,28 +53,28 @@ const Track: React.FC<Props> = ({ token }) => {
     >
       { /* Caso o popup tenha que ser aberto e ainda não tiver carregado renderizar um spinner */ }
       <Suspense fallback={ <Spinner /> }>
-        {/* Popup de mensagem */ }
+        { /* Popup de mensagem */ }
         <MessagePopup
           data={ popupMessageData } // Dados da mensagem
-          onHide={ () => setPopupMessageData({ ...popupMessageData, show: false }) } // Função para fechar o popup
+          onHide={ () => setPopupMessageData( { ...popupMessageData, show: false } ) } // Função para fechar o popup
         />
-          { /* Popup de alteração de ranking */ }
-          <RankingChangePopup
-            currentRanking={ djs } // Envia o ranking atual como prop
-            dj={ dj } // Envia o DJ atual como prop
-            ownerDJId={ ownerDJId } // Envia o ID do DJ dono da pista como prop
-            onHide={ () => setShowRankingChangePopup(false) } // Função para fechar o popup
-            previousRanking={ previousRanking } // Envia o ranking anterior como prop
-            show={ showRankingChangePopup } // Envia o estado do popup como prop
-            trackName={ trackName } // Nome da pista'
-          />
-          { /* Popup de votação */ }
-          <VotePopup
-            djPlayingNow={ djPlayingNow } // Envia o DJ que está tocando a música atual como prop
-            onHide={ () => setShowVotePopup(false) } // Função para fechar o popup
-            playingNow={ playingNow } // Envia o estado de reprodução como prop
-            show={ showVotePopup } // Envia o estado do popup como prop
-          />
+        { /* Popup de alteração de ranking */ }
+        <RankingChangePopup
+          currentRanking={ djs } // Envia o ranking atual como prop
+          dj={ dj } // Envia o DJ atual como prop
+          ownerDJId={ ownerDJId } // Envia o ID do DJ dono da pista como prop
+          onHide={ () => setShowRankingChangePopup( false ) } // Função para fechar o popup
+          previousRanking={ previousRanking } // Envia o ranking anterior como prop
+          show={ showRankingChangePopup } // Envia o estado do popup como prop
+          trackName={ trackName } // Nome da pista'
+        />
+        { /* Popup de votação */ }
+        <VotePopup
+          djPlayingNow={ djPlayingNow } // Envia o DJ que está tocando a música atual como prop
+          onHide={ () => setShowVotePopup( false ) } // Função para fechar o popup
+          playingNow={ playingNow } // Envia o estado de reprodução como prop
+          show={ showVotePopup } // Envia o estado do popup como prop
+        />
       </Suspense>
       { /* Verifica se está carregando */ }
       { isLoading ? (
@@ -109,9 +106,9 @@ const Track: React.FC<Props> = ({ token }) => {
             trackName={ trackName } // Envia o nome da pista como prop
           />
           <Row>
-          { /* Renderiza o menu lateral (somente para telas não-mobile) */ }
+            { /* Renderiza o menu lateral (somente para telas não-mobile) */ }
             <Col
-              className='d-none d-xxl-block' // Classe para que a coluna só renderize em telas não-mobiles 
+              className='d-none d-xxl-block' // Classe para que a coluna só renderize em telas não-mobiles
               md={ 3 } // Largura para telas médias
             >
               { /* Componente de menu */ }
@@ -119,7 +116,7 @@ const Track: React.FC<Props> = ({ token }) => {
                 currentRanking={ djs } // Envia o ranking atual como prop
                 dj={ dj } // Envia o DJ atual como prop
                 previousRanking={ globalPreviousRanking } // Envia o ranking anterior como prop
-                trackId={ Number(trackId) } // Envia o ID da pista como prop
+                trackId={ Number( trackId ) } // Envia o ID da pista como prop
               />
             </Col>
             { /* Container para o estado de reprodução */ }
@@ -145,9 +142,9 @@ const Track: React.FC<Props> = ({ token }) => {
               md={ 3 } // Largura para telas médias
             >
               { /* Componente de pódio */ }
-              <div className="track-wrapper gradient-border mb-3 card-hover"
-                onClick={ () => navigate(`/track/ranking/${ trackId }`) } // Função para lidar com o clique no pódio
-              > 
+              <div className='track-wrapper gradient-border mb-3 card-hover'
+                onClick={ () => navigate( `/track/ranking/${ trackId }` ) } // Função para lidar com o clique no pódio
+              >
                 <Podium
                   djs={ djs } // Envia a lista de DJs como prop
                   preview
@@ -157,10 +154,10 @@ const Track: React.FC<Props> = ({ token }) => {
               { /* Componente de pré-visualização da fila */ }
               <div
                 className='gradient-border mb-3 track-wrapper-2' // Classe para estilizar o container da fila
- // Estilo do container do pódio
+                // Estilo do container do pódio
               >
                 <QueuePreview
-                  previewQueue={ queue.slice(0, 5) } // Envia a fila de reprodução como prop
+                  previewQueue={ queue.slice( 0, 5 ) } // Envia a fila de reprodução como prop
                   isLoading={ isLoadingQueue } // Envia o estado de carregamento da fila como prop
                   trackId={ trackId }
                   playingNow={ playingNow }
@@ -169,16 +166,16 @@ const Track: React.FC<Props> = ({ token }) => {
             </Col>
           </Row>
         </Container>
-      )}
+      ) }
     </Container>
   );
-}
+};
 
 // Função para mapear o estado do Redux para as props do componente
-const mapStateToProps = (state: RootState) => ({
+const mapStateToProps = ( state: RootState ) => ( {
   token: state.reducer.token, // Token do DJ
-});
+} );
 
-const TrackConnected = connect(mapStateToProps)(Track); // Conecta o componente ao Redux
+const TrackConnected = connect( mapStateToProps )( Track ); // Conecta o componente ao Redux
 
 export default TrackConnected; // Exporta o componente conectado

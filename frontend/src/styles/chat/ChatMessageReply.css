@@ -1,0 +1,17 @@
+.chat-wrapper-10,
+.chat-wrapper-14 {
+  border-left: 3px solid #ffda6a;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  margin-bottom: 5px;
+  padding: 5px 8px;
+}
+
+.chat-wrapper-10 p,
+.chat-wrapper-14 p {
+  margin: 2px 0 0;
+  color: #d4d4df;
+  font-size: 0.78rem;
+}

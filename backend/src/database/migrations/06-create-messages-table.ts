@@ -4,9 +4,9 @@ import { IMessage } from '../../interfaces/messages/IMessage';
 // Migration de criação da tabela de mensagens
 export default {
   // Função de criação da tabela
-  up(queryInterface: QueryInterface) {
+  up( queryInterface: QueryInterface ) {
     // Cria a tabela de mensagens
-    return queryInterface.createTable<Model<IMessage>>('messages', {
+    return queryInterface.createTable<Model<IMessage>>( 'messages', {
       // Coluna de id
       id: {
         type: DataTypes.INTEGER, // Tipo inteiro
@@ -68,11 +68,11 @@ export default {
         allowNull: true, // Pode ser nulo
         field: 'reply_to', // Nome da coluna no banco de dados
       },
-    });
+    } );
   },
   // Função de remoção da tabela
-  down(queryInterface: QueryInterface) {
+  down( queryInterface: QueryInterface ) {
     // Remove a tabela de mensagens
-    return queryInterface.dropTable('messages')
-  }
+    return queryInterface.dropTable( 'messages' );
+  },
 };

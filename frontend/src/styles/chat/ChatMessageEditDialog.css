@@ -1,0 +1,46 @@
+.chat-edit-message-dialog {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.chat-edit-message-dialog textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid rgba(255, 244, 194, 0.2);
+  border-radius: 8px;
+  background: #1f2340;
+  color: #fff;
+}
+
+.chat-edit-message-dialog > span {
+  color: #ff9a9a;
+  font-size: 0.8rem;
+}
+
+.chat-edit-message-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.chat-edit-message-buttons button {
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 244, 194, 0.2);
+  border-radius: 7px;
+  background: #1f2340;
+  color: #fff4c2;
+  cursor: pointer;
+}
+
+.chat-edit-message-buttons button:last-child {
+  border-color: rgba(255, 218, 106, 0.45);
+  background: #3a3550;
+}
+
+.chat-edit-message-buttons button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}

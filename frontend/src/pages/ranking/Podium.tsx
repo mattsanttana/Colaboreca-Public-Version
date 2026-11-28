@@ -1,28 +1,21 @@
+import type { PodiumProps } from '../../types/components/Ranking';
 import '../../styles/ranking/Podium.css';
 import { useEffect, useState } from 'react';
 import { Card, Container, Image } from 'react-bootstrap';
 import { podium } from '../../assets/images/characterPath';
-import { DJ } from '../../types/DJ';
+import { DJ } from '../../types/djs/DJ';
 
 // Props do componente
-type Props = {
-  dj?: DJ;
-  djs: DJ[];
-  featured?: boolean;
-  preview?: boolean;
-  trackName: string;
-};
+const Podium: React.FC<PodiumProps> = ( { dj, djs, featured = false, preview = false, trackName } ) => {
+  const [ djPodium, setPodium ] = useState<DJ[]>( [] );
 
-const Podium: React.FC<Props> = ({ dj, djs, featured = false, preview = false, trackName }) => {
-  const [djPodium, setPodium] = useState<DJ[]>([]);
-
-  useEffect(() => {
-    const sortedDJs = [...djs].sort((firstDJ, secondDJ) => secondDJ.score - firstDJ.score);
-    setPodium(sortedDJs.filter((candidate) => candidate.ranking > 0).slice(0, 3));
-  }, [djs]);
+  useEffect( () => {
+    const sortedDJs = [ ...djs ].sort( ( firstDJ, secondDJ ) => secondDJ.score - firstDJ.score );
+    setPodium( sortedDJs.filter( ( candidate ) => candidate.ranking > 0 ).slice( 0, 3 ) );
+  }, [ djs ] );
 
   return (
-    <Container className={`ranking-podium-container ${ featured ? 'featured' : '' } ${ preview ? 'preview' : '' }`}>
+    <Container className={ `ranking-podium-container ${ featured ? 'featured' : '' } ${ preview ? 'preview' : '' }` }>
       <Card className='text-center ranking-podium-card'>
         <Card.Header className='ranking-podium-header'>
           <div className='ranking-track-name'>{ trackName }</div>

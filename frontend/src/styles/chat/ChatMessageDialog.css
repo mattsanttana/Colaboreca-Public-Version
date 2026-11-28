@@ -1,0 +1,34 @@
+.chat-message-history-backdrop,
+.chat-edit-message-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.chat-edit-message-backdrop {
+  pointer-events: auto;
+}
+
+.chat-message-history-dialog,
+.chat-edit-message-dialog {
+  width: min(460px, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid rgba(255, 218, 106, 0.3);
+  border-radius: 12px;
+  background: #111226;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.chat-message-history-dialog h2,
+.chat-edit-message-dialog h2 {
+  margin: 0;
+  color: #fff4c2;
+  font-size: 1rem;
+}

@@ -1,52 +1,44 @@
+import type { DJTableProps } from '../../types/components/DJs';
 import '../../styles/djs/DJTable.css';
 import { useEffect, useRef } from 'react';
 import { Card, Container, Spinner } from 'react-bootstrap';
 import { djTable, djTablePlaying, logo, loudspeakerBottom, loudspeakerTop } from '../../assets/images/characterPath';
-import { DJPlayingNow } from '../../types/DJ';
-import PlayingNow from '../../types/PlayingNow';
 
 // Props recebidas
-type Props = {
-  djPlayingNow: DJPlayingNow | null; // DJ que está tocando a música atual
-  playingNow: PlayingNow | null; // Música que está tocando atualmente
-  showAddedByandTrackName?: boolean; // Flag para exibir o nome do DJ e da pista
-  trackName?: string; // Nome da música tocando
-};
-
 // Componente DJTable responsável por exibir a mesa de discotecagem e o estado atual da música
 // O componente exibe informações sobre o DJ que está tocando, a música atual e animações relacionadas
-const DJTable: React.FC<Props> = ({ djPlayingNow, playingNow, showAddedByandTrackName, trackName }) => {
-  const containerRef = useRef<HTMLDivElement | null>(null); // Ref para o container do texto rolante
-  const scrollRef = useRef<HTMLDivElement | null>(null); // Ref para o elemento de rolagem
+const DJTable: React.FC<DJTableProps> = ( { djPlayingNow, playingNow, showAddedByandTrackName, trackName } ) => {
+  const containerRef = useRef<HTMLDivElement | null>( null ); // Ref para o container do texto rolante
+  const scrollRef = useRef<HTMLDivElement | null>( null ); // Ref para o elemento de rolagem
 
   // useEffect para lidar com a animação de rolagem do texto no nome da música
-  useEffect(() => {
+  useEffect( () => {
     const scrollElement = scrollRef.current; // Elemento que contém o texto rolante
     const containerElement = containerRef.current; // Container do texto rolante
-  
+
     // Verifica se os elementos estão definidos
-    if (scrollElement && containerElement) {
+    if ( scrollElement && containerElement ) {
       const scrollWidth = scrollElement.scrollWidth; // Calcula a largura total do conteúdo rolante
       const containerWidth = containerElement.clientWidth; // Largura do container
-      
+
       const isPlaying = playingNow && playingNow.is_playing && playingNow.currently_playing_type === 'track'; // Verifica se a música está tocando
       const scrollAmount = scrollWidth - containerWidth + 15; // Distância total que o texto precisa rolar
-      
+
       // Verifica se a música está tocando ou se o texto é maior que o container
-      if ((isPlaying || scrollWidth > containerWidth) && scrollWidth > containerWidth) {
+      if ( ( isPlaying || scrollWidth > containerWidth ) && scrollWidth > containerWidth ) {
         scrollElement.style.animation = `scroll-text ${scrollAmount / 15}s linear infinite`; // Define a animação de rolagem
-        scrollElement.style.setProperty('--scroll-distance', `-${scrollAmount}px`); // Define a distância de rolagem
+        scrollElement.style.setProperty( '--scroll-distance', `-${scrollAmount}px` ); // Define a distância de rolagem
         // Caso contrário, remove a animação
       } else {
         scrollElement.style.animation = 'none'; // Remove a animação
       }
     }
-  }, [playingNow]);
-  
+  }, [ playingNow ] );
+
   // Variáveis auxiliares para renderização condicional
   const isTrackPlaying = playingNow && playingNow.is_playing && playingNow.currently_playing_type === 'track'; // Verifica se a música está tocando
   const addedByDJ = djPlayingNow?.addedBy !== undefined; // Verifica se o DJ adicionou a música
-  const albumHasImage = (playingNow?.item?.album?.images?.length ?? 0) > 0; // Verifica se o álbum tem imagem
+  const albumHasImage = ( playingNow?.item?.album?.images?.length ?? 0 ) > 0; // Verifica se o álbum tem imagem
 
   // Renderiza o componente DJTable
   return (
@@ -58,7 +50,7 @@ const DJTable: React.FC<Props> = ({ djPlayingNow, playingNow, showAddedByandTrac
           <>
             { /* Exibição do nome do DJ */ }
             <div className='dj-square mx-2 hide-scrollbar gradient-border'>
-              <span className="djtable-label">Discotecando:</span>
+              <span className='djtable-label'>Discotecando:</span>
               <p>{ addedByDJ ? djPlayingNow?.addedBy :'—' }</p>
             </div>
             { /* Exibição do nome da pista */ }
@@ -66,21 +58,21 @@ const DJTable: React.FC<Props> = ({ djPlayingNow, playingNow, showAddedByandTrac
               <span>{ trackName }</span>
             </div>
           </>
-        )}
+        ) }
         <div
           className='music-square mx-2 gradient-border' // Classe para estilização
           ref={ containerRef } // Ref para o container do texto rolante
         >
-          <span className="djtable-label-2">Tocando:</span>
+          <span className='djtable-label-2'>Tocando:</span>
           <div className='music-scroll-container'>
             <span
               className='music-scroll' // Classe para estilização do texto rolante
               ref={ scrollRef } // Ref para o elemento de rolagem
             >
-              {/* Texto rolante com o nome da música e os artistas */}
+              { /* Texto rolante com o nome da música e os artistas */ }
               { isTrackPlaying && playingNow?.item
-                ? `${ playingNow.item.name } - ${ playingNow.item.artists?.map((artist) => artist.name).join(', ') }`
-                : 'Nenhuma música tocando'}
+                ? `${ playingNow.item.name } - ${ playingNow.item.artists?.map( ( artist ) => artist.name ).join( ', ' ) }`
+                : 'Nenhuma música tocando' }
             </span>
           </div>
         </div>
@@ -94,13 +86,13 @@ const DJTable: React.FC<Props> = ({ djPlayingNow, playingNow, showAddedByandTrac
             className='img-fluid dj-character-inside-table dj-dancing' // Classe para estilização
             src={ djPlayingNow?.characterPath } // Caminho da imagem do DJ
           />
-        )}
+        ) }
         <Card.Img
           alt='Mesa de discotecagem' // Descrição da imagem
           className='img-fluid dj-table' // Classe para estilização
           src={ isTrackPlaying ?  djTablePlaying : djTable } // Caminho da imagem da mesa de DJ
         />
-        {/* Renderização condicional das notas musicais e da capa/spinner */}
+        { /* Renderização condicional das notas musicais e da capa/spinner */ }
         { isTrackPlaying ? (
           <>
             <Card.Img
@@ -160,7 +152,7 @@ const DJTable: React.FC<Props> = ({ djPlayingNow, playingNow, showAddedByandTrac
               <Container className='d-flex justify-content-center align-items-center music-inside-table djtable-music-inside-table'>
                 <Spinner animation='border' role='status' />
               </Container>
-            )}
+            ) }
           </>
           // Caso não tenha música tocando, renderiza um ícone indicando que não há música
         ) : (
@@ -169,7 +161,7 @@ const DJTable: React.FC<Props> = ({ djPlayingNow, playingNow, showAddedByandTrac
             className='img-fluid music-inside-table'
             src={ logo }
           />
-        )}
+        ) }
       </div>
     </Container>
   );

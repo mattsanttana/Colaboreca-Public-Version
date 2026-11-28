@@ -1,18 +1,22 @@
-import { DataTypes, InferAttributes, InferCreationAttributes, Model } from 'sequelize';
+import { CreationOptional, DataTypes, InferAttributes, InferCreationAttributes, Model } from 'sequelize';
 import db from '.';
 import SequelizeMusic from './SequelizeMusic';
-import { Vote } from '../../interfaces/votes/IVote';
+import { Vote } from '../../types/votes/Vote';
 import SequelizeDJ from './SequelizeDJ';
 
 // Classe responsável pela criação do modelo de voto
 class SequelizeVote extends Model<
-  InferAttributes<SequelizeVote>,
-  InferCreationAttributes<SequelizeVote>
-  > {
-  declare id?: number; // ID do voto
+InferAttributes<SequelizeVote>,
+InferCreationAttributes<SequelizeVote>
+> {
+  declare id: CreationOptional<number>; // ID do voto
+
   declare djId: number; // ID do DJ
+
   declare musicId: number; // ID da música
+
   declare vote: Vote; // Voto
+
   declare trackId: number; // ID da pista
 }
 
@@ -41,7 +45,7 @@ SequelizeVote.init(
     },
     // Coluna de voto
     vote: {
-      type: DataTypes.ENUM('very_good', 'good', 'normal', 'bad', 'very_bad'), // Tipo enum
+      type: DataTypes.ENUM( 'very_good', 'good', 'normal', 'bad', 'very_bad' ), // Tipo enum
       allowNull: false, // Não pode ser nulo
     },
     // Coluna de id da pista
@@ -55,18 +59,18 @@ SequelizeVote.init(
     sequelize: db, // Conexão com o banco de dados
     modelName: 'vote', // Nome do modelo
     timestamps: false, // Não cria as colunas `createdAt` e `updatedAt`
-  }
+  },
 );
 
 // Associação entre as tabelas de voto e música
-SequelizeMusic.hasMany(SequelizeVote, {
+SequelizeMusic.hasMany( SequelizeVote, {
   foreignKey: 'musicId',
   as: 'votes',
-});
+} );
 
-SequelizeDJ.hasMany(SequelizeVote, {
+SequelizeDJ.hasMany( SequelizeVote, {
   foreignKey: 'djId',
   as: 'votes',
-});
+} );
 
 export default SequelizeVote;

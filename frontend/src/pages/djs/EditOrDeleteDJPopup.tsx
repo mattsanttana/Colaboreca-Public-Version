@@ -1,63 +1,50 @@
+import type { EditOrDeleteDJPopupProps } from '../../types/components/DJs';
 import '../../styles/djs/EditOrDeleteDJPopup.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Container, Form, Image, Modal } from 'react-bootstrap';
-import { DJ } from '../../types/DJ';
-import useDJ from '../../utils/useDJ';
-import PopupMessageData from '../../types/PopupMessageData';
+import useDJ from '../../utils/djs/useDJ';
 
 // Props para o componente EditOrDeleteDJPopup
-interface Props {
-  dj: DJ | undefined;
-  token: string;
-  editedCharacterPath: string;
-  setEditedCharacterPath: (characterPath: string) => void;
-  setShow: (show: boolean) => void; // Função para definir o estado do popup
-  setPopupMessageData: (data: PopupMessageData) => void;
-  setShowCharacterPopup: (show: boolean) => void; // Função para mostrar ou esconder o popup de seleção de personagens
-  setShowDeleteConfirmation: (show: boolean) => void; // Função para mostrar ou esconder o popup de confirmação de exclusão
-  show: boolean; // Estado que controla se o popup está visível
-}
-
 // Componente de popup para editar ou excluir DJ
-const EditOrDeleteDJPopup: React.FC<Props> = ({
+const EditOrDeleteDJPopup: React.FC<EditOrDeleteDJPopupProps> = ( {
   dj, token, editedCharacterPath, setEditedCharacterPath, setPopupMessageData,
   setShowCharacterPopup, setShow, setShowDeleteConfirmation, show,
-}) => {
-  const [editedName, setEditedName] = useState<string>(''); // Novo nome do DJ
-  const [isButtonDisabled, setIsButtonDisabled] = useState(false); // Estado do botão de salvar
-  const [showTooltip, setShowTooltip] = useState(false); // Estado para exibir tooltip ao passar o mouse sobre o avatar
+} ) => {
+  const [ editedName, setEditedName ] = useState<string>( '' ); // Novo nome do DJ
+  const [ isButtonDisabled, setIsButtonDisabled ] = useState( false ); // Estado do botão de salvar
+  const [ showTooltip, setShowTooltip ] = useState( false ); // Estado para exibir tooltip ao passar o mouse sobre o avatar
 
   const djActions = useDJ(); // Ações relacionadas ao DJ
-  const characterRef = useRef<HTMLImageElement>(null); // Referência para o avatar do DJ
+  const characterRef = useRef<HTMLImageElement>( null ); // Referência para o avatar do DJ
 
   // UseEffect para inicializar os valores editados com os dados do DJ
-  useEffect(() => {
+  useEffect( () => {
     const isSameAsDJ = editedCharacterPath === dj?.characterPath && editedName === dj?.djName; // Verifica se os valores editados são iguais aos do DJ atual
     const isNameTooShort = editedName.length < 3; // Verifica se o nome é muito curto
     const isNameTooBig = editedName.length > 16; // Verifica se o nome é muito grande
 
-    setIsButtonDisabled(isSameAsDJ || isNameTooShort || isNameTooBig); // Desabilita o botão se os valores não foram alterados ou se o nome é inválido
+    setIsButtonDisabled( isSameAsDJ || isNameTooShort || isNameTooBig ); // Desabilita o botão se os valores não foram alterados ou se o nome é inválido
 
     // Se o DJ estiver definido e os valores editados estiverem vazios, inicializa com os dados do DJ
-    if (editedCharacterPath === '' && editedName === '' && dj) {
-      setEditedCharacterPath(dj?.characterPath || ''); // Define o caminho do personagem editado
-      setEditedName(dj?.djName || ''); // Define o nome do DJ editado
+    if ( editedCharacterPath === '' && editedName === '' && dj ) {
+      setEditedCharacterPath( dj?.characterPath || '' ); // Define o caminho do personagem editado
+      setEditedName( dj?.djName || '' ); // Define o nome do DJ editado
     }
 
-  }, [dj, editedCharacterPath, editedName, setEditedCharacterPath]);
+  }, [ dj, editedCharacterPath, editedName, setEditedCharacterPath ] );
 
   // Função para fechar o popup e resetar os valores editados
   const handleClosePopup = () => {
-    setShow(false); // Fecha o popup
-    setShowCharacterPopup(false); // Fecha o popup de seleção de avatar
-    setEditedCharacterPath(dj?.characterPath || ''); // Reseta o caminho do personagem editado
-    setEditedName(dj?.djName || ''); // Reseta o nome do DJ editado
+    setShow( false ); // Fecha o popup
+    setShowCharacterPopup( false ); // Fecha o popup de seleção de avatar
+    setEditedCharacterPath( dj?.characterPath || '' ); // Reseta o caminho do personagem editado
+    setEditedName( dj?.djName || '' ); // Reseta o nome do DJ editado
   };
 
   // Função para lidar com o pressionamento da tecla Enter
-  const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleKeyPress = ( event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement> ) => {
     // Verifica se a tecla pressionada é Enter e se o botão não está desabilitado
-    if (event.key === 'Enter' && !isButtonDisabled) {
+    if ( event.key === 'Enter' && !isButtonDisabled ) {
       handleSaveChanges(); // Chama a função para salvar as alterações
     }
   };
@@ -65,38 +52,38 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
   // Função para salvar as alterações feitas no DJ
   const handleSaveChanges = async () => {
     // Verifica se o nome e o caminho do personagem editados estão preenchidos
-    if (!editedName || !editedCharacterPath) {
+    if ( !editedName || !editedCharacterPath ) {
       // Se não estiverem preenchidos, exibe uma mensagem de erro
-      setPopupMessageData({
+      setPopupMessageData( {
         message: 'Por favor, preencha todos os campos.', // Mensagem de erro
         redirectTo: '', // Não há redirecionamento
-        show: true // Exibe o popup
-      });
-      
+        show: true, // Exibe o popup
+      } );
+
       return; // Retorna para evitar continuar o processo de salvamento
     }
 
-    const response = await djActions.updateDJ(editedName, editedCharacterPath, token); // Chama a ação para atualizar o DJ com os novos dados e o token fornecido
+    const response = await djActions.updateDJ( editedName, editedCharacterPath, token ); // Chama a ação para atualizar o DJ com os novos dados e o token fornecido
 
     // Verifica a resposta da atualização do DJ foi bem-sucedida
-    if (response?.status === 200) {
+    if ( response?.status === 200 ) {
       handleClosePopup(); // Fecha o popup se a atualização for bem-sucedida
     // Caso a reposta for 400 (Bad Request)
-    } else if (response?.status === 400) {
+    } else if ( response?.status === 400 ) {
       // Exibe uma mensagem de erro informando que o vulgo já existe
-      setPopupMessageData({
+      setPopupMessageData( {
         message: 'Este vulgo já existe', // Mensagem de erro
         redirectTo: '', // Não há redirecionamento
-        show: true // Exibe o popup
-      });
+        show: true, // Exibe o popup
+      } );
     // Em caso de qualquer outra resposta
     } else {
       // Exibe uma mensagem de erro genérica
-      setPopupMessageData({
+      setPopupMessageData( {
         message: 'Algo deu errado, por favor tente novamente em alguns minutos', // Mensagem de erro
         redirectTo: '', // Não há redirecionamento
-        show: true // Exibe o popup
-      });
+        show: true, // Exibe o popup
+      } );
     }
   };
 
@@ -110,7 +97,7 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
       <Modal.Header
         className='custom-modal-header edit-or-delete-djpopup-custom-modal-header' // Classe personalizada para o cabeçalho do modal
         closeButton // Botão de fechar o modal
- // Estilo para remover a borda inferior
+        // Estilo para remover a borda inferior
       >
         <Modal.Title>Editar/Excluir DJ</Modal.Title>
       </Modal.Header>
@@ -119,26 +106,26 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
         className='text-center edit-or-delete-djpopup-body' // Classe para centralizar o texto no corpo do modal
         onKeyDown={ handleKeyPress } // Função chamada ao pressionar uma tecla dentro do corpo do modal
         // Estilo para centralizar o conteúdo do modal
-        style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          justifyContent: 'center', 
-          minHeight: '300px', 
-      }}>
+        style={ {
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          minHeight: '300px',
+        } }>
         { /* Formulário para editar o DJ */ }
         <Form>
           { /* Container para a imagem do personagem com tooltip */ }
           <Container
             className='dj-avatar-picker'
-            onClick={ () => setShowCharacterPopup(true) } // Função chamada ao clicar na imagem do personagem
-            onMouseEnter={ () => setShowTooltip(true) } // Função chamada ao passar o mouse sobre a imagem
-            onMouseLeave={ () => setShowTooltip(false) } // Função chamada ao retirar o mouse da imagem
+            onClick={ () => setShowCharacterPopup( true ) } // Função chamada ao clicar na imagem do personagem
+            onMouseEnter={ () => setShowTooltip( true ) } // Função chamada ao passar o mouse sobre a imagem
+            onMouseLeave={ () => setShowTooltip( false ) } // Função chamada ao retirar o mouse da imagem
             ref={ characterRef } // Referência para o elemento do personagem
             // Estilo para o container da imagem do personagem
-            style={{
-              cursor: 'pointer', 
-              position: 'relative' 
-            }}
+            style={ {
+              cursor: 'pointer',
+              position: 'relative',
+            } }
           >
             { /* Imagem do personagem editado */ }
             <Image
@@ -154,7 +141,7 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
               >
                 Alterar Avatar
               </Container>
-            )}
+            ) }
           </Container>
           { /* Campo de entrada para editar o nome do DJ */ }
           <Form.Group className='mb-3'>
@@ -162,7 +149,7 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
             <Form.Control
               className='custom-input dj-name-input text-center' // Aplica o estilo do app ao campo e centraliza o texto
               type='text' // Tipo do campo de entrada
-              onChange={ e => setEditedName(e.target.value) } // Função chamada ao alterar o valor do campo
+              onChange={ e => setEditedName( e.target.value ) } // Função chamada ao alterar o valor do campo
               onKeyDown={ handleClosePopup } // Função chamada ao pressionar uma tecla dentro do campo
               value={ editedName } // Valor do campo de entrada
             />
@@ -179,7 +166,7 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
           </Button>
           <Button
             className='danger-button ms-2' // Estilo de ação destrutiva com espaçamento
-            onClick={ () => setShowDeleteConfirmation(true) } // Função chamada ao clicar no botão
+            onClick={ () => setShowDeleteConfirmation( true ) } // Função chamada ao clicar no botão
             variant='danger' // Variante do botão como perigosa (vermelha)
           >
             Excluir DJ
@@ -188,6 +175,6 @@ const EditOrDeleteDJPopup: React.FC<Props> = ({
       </Modal.Body>
     </Modal>
   );
-}
+};
 
 export default EditOrDeleteDJPopup; // Exporta o componente EditOrDeleteDJPopup como padrão

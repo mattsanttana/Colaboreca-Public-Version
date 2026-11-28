@@ -1,31 +1,24 @@
+import type { QueueCarouselProps } from '../../types/components/Queue';
 import '../../styles/queue/QueueCarousel.css';
 import { Container, Image } from 'react-bootstrap';
 import Slider from 'react-slick';
-import TQueue from '../../types/TQueue';
-
-interface Props {
-  currentTrackIndex: number; // Índice da música selecionada
-  queue: TQueue[]; //Fila atual
-  setCurrentTrackIndex: (current: number) => void;
-  sliderRef: React.RefObject<Slider>; // Referência para o slider
-}
 
 // Componente do carrosel
-const QueueCarousel: React.FC<Props> = ({ queue, setCurrentTrackIndex, sliderRef }) => {
+const QueueCarousel: React.FC<QueueCarouselProps> = ( { queue, setCurrentTrackIndex, sliderRef } ) => {
   // Configurações do carrossel
   const settings = {
-    afterChange: (current: number) => setCurrentTrackIndex(current), // Atualiza o índice da música atual após a mudança no carrossel
+    afterChange: ( current: number ) => setCurrentTrackIndex( current ), // Atualiza o índice da música atual após a mudança no carrossel
     dots: true, // Exibe os pontos de navegação do carrossel
     infinite: true, // Permite rolagem infinita
     slidesToShow: 1, // Exibe um slide por vez
     slidesToScroll: 1, // Rola um slide por vez
-    speed: 500 // Velocidade da transição entre os slides
+    speed: 500, // Velocidade da transição entre os slides
   };
 
   return (
     <Container
       className='mx-auto sticky-carousel queue-carousel d-flex justify-content-center queue-carousel-mx-auto' // Classe para o espaçamento e centralização do container
- // Fundo do container transparente
+      // Fundo do container transparente
     >
       <Container
         className='queue-carousel-inner'
@@ -35,7 +28,7 @@ const QueueCarousel: React.FC<Props> = ({ queue, setCurrentTrackIndex, sliderRef
           ref={ sliderRef } // Referência para o carrossel
         >
           { /* Mapeia a fila de músicas para renderizar cada item no carrossel */ }
-          { queue.map((track, index) => (
+          { queue.map( ( track, index ) => (
             <Container
               key={ index } // Chave única para cada item do carrossel
               className='queue-carousel-slide'
@@ -56,11 +49,11 @@ const QueueCarousel: React.FC<Props> = ({ queue, setCurrentTrackIndex, sliderRef
                 <strong>{ track.addedBy }</strong>
               </p>
             </Container>
-          ))}
+          ) ) }
         </Slider>
       </Container>
     </Container>
   );
-}
+};
 
 export default QueueCarousel; //  Exporta o componente para que possa ser usado em outros lugares

@@ -1,4 +1,4 @@
-import { Identifiable } from '..';
+import { Identifiable } from '../../types/shared/Common';
 import { IDJ } from '../djs/IDJ';
 import { IMusic } from '../musics/IMusic';
 

@@ -1,3 +1,4 @@
+import type { DJProfileProps } from '../../types/components/DJs';
 import '../../styles/djs/DJProfile.css';
 import { lazy, Suspense } from 'react';
 import { Card, Col, Container, Image, Row, Spinner } from 'react-bootstrap';
@@ -5,47 +6,43 @@ import { connect } from 'react-redux';
 import DJProfileMini from './DJProfileMini';
 import Header from '../shared/Header';
 import Menu from '../shared/Menu';
-import { logo } from '../../assets/images/characterPath'
+import { logo } from '../../assets/images/characterPath';
 import { RootState } from '../../redux/store';
-import useFetchPlaybackData from '../../utils/useFetchPlaybackData';
-import useFetchTrackData from '../../utils/useFetchTrackData';
-import useMenu from '../../utils/useMenu';
+import useFetchPlaybackData from '../../utils/playback/useFetchPlaybackData';
+import useFetchTrackData from '../../utils/tracks/useFetchTrackData';
+import useMenu from '../../utils/shared/useMenu';
 import AddedMusicsByDJ from './AddedMusicsByDJ';
 import CharactersSelectPopup from './CharactersSelectPopup';
 import DeleteConfirmationPopup from './DeleteDJConfirmationPopup';
 import EditOrDeleteDJPopup from './EditOrDeleteDJPopup';
-import useDJProfile from '../../utils/useDJProfile';
+import useDJProfile from '../../utils/djs/useDJProfile';
 import DJVoteRadar from './DJVoteRadar';
 
 // Componentes que não precisam ser carregados inicialmente
-const MessagePopup = lazy (() => import('../shared/MessagePopup'));
-const RankingChangePopup = lazy(() => import('../ranking/RankingChangePopup'));
-const VotePopup = lazy(() => import('./VotePopup'));
+const MessagePopup = lazy ( () => import( '../shared/MessagePopup' ) );
+const RankingChangePopup = lazy( () => import( '../ranking/RankingChangePopup' ) );
+const VotePopup = lazy( () => import( './VotePopup' ) );
 
 // Props recebidas pelo redux
-interface Props {
-  token: string; // Token do DJ
-}
-
 // Componente principal da página de perfil do DJ
-const DJProfile: React.FC<Props> = ({ token }) => {
+const DJProfile: React.FC<DJProfileProps> = ( { token } ) => {
   // Hook personalizado para buscar dados da pista
   const {
     dj, djs, globalPreviousRanking, ownerDJId, popupMessageData, previousRanking, setPopupMessageData, setShowRankingChangePopup,
-    queueSettings, refreshTrackSettings, setQueueSettings, setTrackName, showRankingChangePopup, trackName, trackId
-  } = useFetchTrackData(token);
+    queueSettings, refreshTrackSettings, setQueueSettings, setTrackName, showRankingChangePopup, trackName, trackId,
+  } = useFetchTrackData( token );
 
   // Hook personalizado para buscar dados de reprodução
   const {
-    djPlayingNow, isLoading, playingNow, setShowVotePopup, showVotePopup
-  } = useFetchPlaybackData()
+    djPlayingNow, isLoading, playingNow, setShowVotePopup, showVotePopup,
+  } = useFetchPlaybackData();
 
-  const { 
+  const {
     addedMusics, djProfile, editedCharacterPath, isProfileOwner, setShowDJInfoPopup, setEditedCharacterPath, setShowCharacterPopup,
-    setShowDeleteConfirmation, showCharacterPopup, showDeleteConfirmation, showDJInfoPopup
-  } = useDJProfile(token, setPopupMessageData)
-  
-  const { isMenuOpen, handleTouchEnd, handleTouchMove, handleTouchStart, setIsMenuOpen } = useMenu() // Hook personalizado para lidar com o menu
+    setShowDeleteConfirmation, showCharacterPopup, showDeleteConfirmation, showDJInfoPopup,
+  } = useDJProfile( token, setPopupMessageData );
+
+  const { isMenuOpen, handleTouchEnd, handleTouchMove, handleTouchStart, setIsMenuOpen } = useMenu(); // Hook personalizado para lidar com o menu
 
   // Renderiza o componente DJProfile
   return (
@@ -56,10 +53,10 @@ const DJProfile: React.FC<Props> = ({ token }) => {
       onTouchEnd={ handleTouchEnd } // Adiciona o evento de toque final
     >
       { /* Caso o popup tenha que ser aberto e ainda não tiver carregado renderizar um spinner */ }
-      <Suspense fallback={<Spinner />}>
+      <Suspense fallback={ <Spinner /> }>
         { /* Componente de popup para altear o avatar */ }
         <CharactersSelectPopup
-          onHide={ () => setShowCharacterPopup(false) } // Função para fechar o popup
+          onHide={ () => setShowCharacterPopup( false ) } // Função para fechar o popup
           setCharacterPath={ setEditedCharacterPath } // Função de armazenar o novo personagem
           setShowCharacterPopup={ setShowCharacterPopup } // Função de estado do popup de seleção de personagem
           show={ showCharacterPopup } // Estado para exibir o popup
@@ -69,7 +66,7 @@ const DJProfile: React.FC<Props> = ({ token }) => {
           dj={ dj } // DJ logado
           ownerDjId={ ownerDJId }
           token={ token } // Token do DJ logado
-          onHide={ () => setShowDeleteConfirmation(false) } // Função para fechar o popup
+          onHide={ () => setShowDeleteConfirmation( false ) } // Função para fechar o popup
           setPopupMessageData={ setPopupMessageData } // Função para definir os dados do popup de mensagem
           show={ showDeleteConfirmation } // Estado para exibir o popup de confirmação
         />
@@ -85,10 +82,10 @@ const DJProfile: React.FC<Props> = ({ token }) => {
           setShowDeleteConfirmation={ setShowDeleteConfirmation } // Função para exibir o popup de confirmação de exclusão
           show={ showDJInfoPopup } // Estado para exibir o popup de edição ou exclusão
         />
-        {/* Componentes de popups de mensagem */}
+        { /* Componentes de popups de mensagem */ }
         <MessagePopup
           data={ popupMessageData } // Dados da mensagem
-          onHide={ () => setPopupMessageData({ ...popupMessageData, show: false }) } // Função para fechar o popup
+          onHide={ () => setPopupMessageData( { ...popupMessageData, show: false } ) } // Função para fechar o popup
         />
         { /* Popup de alteração de ranking */ }
         <RankingChangePopup
@@ -97,13 +94,13 @@ const DJProfile: React.FC<Props> = ({ token }) => {
           ownerDJId={ ownerDJId }
           previousRanking={ previousRanking } // Envia o ranking anterior como prop
           currentRanking={ djs } // Envia o ranking atual como prop
-          onHide={ () => setShowRankingChangePopup(false) } // Função para fechar o popup
+          onHide={ () => setShowRankingChangePopup( false ) } // Função para fechar o popup
           trackName={ trackName } // Nome da pista
         />
         { /* popup de votação */ }
         <VotePopup
           djPlayingNow={ djPlayingNow } // Envia o DJ que está tocando a música atual como prop
-          onHide={ () => setShowVotePopup(false) }  // Função para fechar o popup
+          onHide={ () => setShowVotePopup( false ) }  // Função para fechar o popup
           playingNow={ playingNow } // Envia o estado de reprodução como prop
           show={ showVotePopup } // Envia o estado do popup como prop
         />
@@ -112,7 +109,7 @@ const DJProfile: React.FC<Props> = ({ token }) => {
       { isLoading ? (
         <Container
           className='d-flex justify-content-center align-items-center djprofile-container' // Centraliza o conteúdo
- // Define a altura da tela inteira
+          // Define a altura da tela inteira
         >
           { /* Se sim, exibe a logo de carregamento */ }
           <Image
@@ -151,11 +148,11 @@ const DJProfile: React.FC<Props> = ({ token }) => {
                 currentRanking={ djs } // Envia o ranking atual como prop
                 dj={ dj } // Envia o DJ atual como prop
                 previousRanking={ globalPreviousRanking } // Envia o ranking anterior como prop
-                trackId={ Number(trackId) } // Envia o ID da pista como prop
+                trackId={ Number( trackId ) } // Envia o ID da pista como prop
               />
             </Col>
             { /* Renderiza a coluna principal com as informações do DJ */ }
-            <Col 
+            <Col
               className='py-4 dj-profile-main-column' // Adiciona padding vertical
               // Largura para diferentes tamanhos de tela
               md={ 12 }  lg={ 12 }  xl={ 12 } xxl={ 9 }
@@ -167,29 +164,29 @@ const DJProfile: React.FC<Props> = ({ token }) => {
                   <DJProfileMini
                     currentRanking={ djs }
                     dj={ djProfile } // Envia o perfil do DJ como prop
-                    onEdit={ () => setShowDJInfoPopup(true) }
+                    onEdit={ () => setShowDJInfoPopup( true ) }
                     previousRanking={ globalPreviousRanking }
                     showEditButton={ isProfileOwner }
                   />
                   <DJVoteRadar addedMusics={ addedMusics } />
                 </div>
-                  { /*Renderiza o componente de músicas adicionadas pelo DJ */ }
-                  <div className='dj-added-musics-slot'>
-                    <AddedMusicsByDJ addedMusics={ addedMusics } />
-                  </div>
-                </Card>
-              </Col>
-            </Row>
-          </Container>
-        )}
-      </Container>
-    );
-  }
+                { /*Renderiza o componente de músicas adicionadas pelo DJ */ }
+                <div className='dj-added-musics-slot'>
+                  <AddedMusicsByDJ addedMusics={ addedMusics } />
+                </div>
+              </Card>
+            </Col>
+          </Row>
+        </Container>
+      ) }
+    </Container>
+  );
+};
 
-const mapStateToProps = (state: RootState) => ({
-  token: state.reducer.token
-});
+const mapStateToProps = ( state: RootState ) => ( {
+  token: state.reducer.token,
+} );
 
-const DJProfileConnected = connect(mapStateToProps)(DJProfile);
+const DJProfileConnected = connect( mapStateToProps )( DJProfile );
 
 export default DJProfileConnected;

@@ -10,22 +10,22 @@ interface State {
 }
 
 const INITIAL_STATE: State = {
-  token: ''
+  token: '',
 };
 
 const reducer = (
   state: State = INITIAL_STATE,
-  action: Action
+  action: Action,
 ): State => {
-  switch (action.type) {
+  switch ( action.type ) {
     case SAVE_TOKEN:
       return {
         ...state,
-        token: action.token || ''
+        token: action.token || '',
       };
     default:
       return state;
   }
-}
+};
 
 export default reducer;

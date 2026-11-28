@@ -1,0 +1,54 @@
+.chat-message-reactions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.chat-reaction,
+.chat-reaction-add {
+  display: inline-flex;
+  min-width: 30px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 244, 194, 0.18);
+  border-radius: 14px;
+  background: #1f2340;
+  color: #fff4c2;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.chat-reaction-selected {
+  border-color: #ffda6a;
+  background: #2e3059;
+}
+
+.chat-reaction-details-trigger {
+  cursor: pointer;
+}
+
+.chat-reaction-overflow {
+  min-width: 34px;
+  padding: 0 8px;
+  color: #c7c7d8;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chat-reaction-overflow:hover,
+.chat-reaction-overflow:focus-visible {
+  border-color: rgba(255, 218, 106, 0.55);
+  background: rgba(93, 162, 186, 0.3);
+  color: #fff4c2;
+}
+
+.chat-reaction:hover,
+.chat-reaction-add:hover {
+  border-color: rgba(255, 218, 106, 0.55);
+  background: rgba(93, 162, 186, 0.3);
+  color: #fff4c2;
+}

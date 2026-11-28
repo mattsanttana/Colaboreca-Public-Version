@@ -4,9 +4,9 @@ import { IVote } from '../../interfaces/votes/IVote';
 // Migration de criação da tabela de votos
 export default {
   // Função de criação da tabela
-  up(queryInterface: QueryInterface) {
+  up( queryInterface: QueryInterface ) {
     // Cria a tabela de votos
-    return queryInterface.createTable<Model<IVote>>('votes', {
+    return queryInterface.createTable<Model<IVote>>( 'votes', {
       // Coluna de id
       id: {
         type: DataTypes.INTEGER, // Tipo inteiro
@@ -28,7 +28,7 @@ export default {
       },
       // Coluna de voto
       vote: {
-        type: DataTypes.ENUM('very_good', 'good', 'normal', 'bad', 'very_bad'), // Tipo enum
+        type: DataTypes.ENUM( 'very_good', 'good', 'normal', 'bad', 'very_bad' ), // Tipo enum
         allowNull: false, // Não pode ser nulo
       },
       // Coluna de id da pista
@@ -37,11 +37,11 @@ export default {
         allowNull: false, // Não pode ser nulo
         field: 'track_id', // Nome da coluna no banco de dados
       },
-    });
+    } );
   },
 
   // Função de remoção da tabela
-  down(queryInterface: QueryInterface) {
-    return queryInterface.dropTable('votes')
-  }
+  down( queryInterface: QueryInterface ) {
+    return queryInterface.dropTable( 'votes' );
+  },
 };

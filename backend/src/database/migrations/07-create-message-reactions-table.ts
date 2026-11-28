@@ -1,8 +1,8 @@
 import { DataTypes, QueryInterface } from 'sequelize';
 
 export default {
-  up(queryInterface: QueryInterface) {
-    return queryInterface.createTable('message_reactions', {
+  up( queryInterface: QueryInterface ) {
+    return queryInterface.createTable( 'message_reactions', {
       id: {
         type: DataTypes.INTEGER,
         autoIncrement: true,
@@ -30,7 +30,7 @@ export default {
         onDelete: 'CASCADE',
       },
       emoji: {
-        type: DataTypes.STRING(32),
+        type: DataTypes.STRING( 32 ),
         allowNull: false,
       },
       createdAt: {
@@ -39,14 +39,14 @@ export default {
         field: 'created_at',
         defaultValue: DataTypes.NOW,
       },
-    }).then(() => queryInterface.addConstraint('message_reactions', {
-      fields: ['message_id', 'dj_id', 'emoji'],
+    } ).then( () => queryInterface.addConstraint( 'message_reactions', {
+      fields: [ 'message_id', 'dj_id', 'emoji' ],
       type: 'unique',
       name: 'unique_message_reaction_per_dj',
-    }));
+    } ) );
   },
 
-  down(queryInterface: QueryInterface) {
-    return queryInterface.dropTable('message_reactions');
+  down( queryInterface: QueryInterface ) {
+    return queryInterface.dropTable( 'message_reactions' );
   },
 };

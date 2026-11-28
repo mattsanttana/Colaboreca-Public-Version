@@ -9,6 +9,7 @@
     "test:coverage:json": "nyc --reporter=json-summary npm run test",
     "db:reset": "npx sequelize-cli db:drop && npx sequelize-cli db:create && npx sequelize-cli db:migrate",
     "build": "tsc --project tsconfig.json",
+    "lint:fix": "eslint ./src --ext .ts --fix",
     "prestart": "npm run build && npx sequelize-cli db:migrate",
     "start": "node ./build/server.js",
     "predev": "npm run build && npx sequelize-cli db:create && npx sequelize-cli db:migrate",

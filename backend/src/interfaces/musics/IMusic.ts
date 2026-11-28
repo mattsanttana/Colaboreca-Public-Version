@@ -1,6 +1,6 @@
-import { Identifiable } from "..";
-import { IDJ } from "../djs/IDJ";
-import { IVote } from "../votes/IVote";
+import { Identifiable } from '../../types/shared/Common';
+import { IDJ } from '../djs/IDJ';
+import { IVote } from '../votes/IVote';
 
 // Interface do modelo de música
 export interface IMusic extends Identifiable {
