@@ -6,7 +6,7 @@ import RankingTable from './RankingTable';
 
 // Props recebidas
 // Componente principal do popup de animação de alteração de ranking
-const RankingChangePopup: React.FC<RankingChangePopupProps> = ( { currentRanking = [], dj, ownerDJId, onHide, previousRanking = [], show, trackName = '' } ) => (
+const RankingChangePopup: React.FC<RankingChangePopupProps> = ( { currentRanking = [], dj, ownerDJId, onHide, previousRanking = [], show, trackName = '', trackToken } ) => (
   <Modal
     centered
     className='custom-modal ranking-change-modal' // Classe personalizada
@@ -36,6 +36,7 @@ const RankingChangePopup: React.FC<RankingChangePopupProps> = ( { currentRanking
         dj={ dj } // DJ atual
         ownerDJId={ ownerDJId }
         previousRanking={ previousRanking } // Ranking anterior
+        trackToken={ trackToken }
       />
     </Modal.Body>
     <Modal.Footer className='border-0 p-1' />

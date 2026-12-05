@@ -5,19 +5,96 @@
   cursor: pointer;
 }
 
-.track-container, #track-container {
+.track-route {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.track-page {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.track-page > .row {
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+}
+
+.track-container,
+#track-container {
   height: 100vh;
 }
 
-.track-mb-5, #track-mb-5 {
+.track-mb-5,
+#track-mb-5 {
   background-color: #2e30594D;
 }
 
-.track-wrapper, #track-wrapper {
+.track-wrapper,
+#track-wrapper {
   background-color: #2e30594D;
   cursor: pointer;
 }
 
-.track-wrapper-2, #track-wrapper-2 {
+.track-wrapper-2,
+#track-wrapper-2 {
   background-color: #2e30594D;
+}
+
+.track-preview-column {
+  gap: 1rem;
+  min-height: 0;
+}
+
+.track-preview-column > .track-preview-card {
+  flex: 0 0 clamp(350px, 47vh, 410px) !important;
+  height: clamp(350px, 47vh, 410px) !important;
+  min-height: clamp(350px, 47vh, 410px) !important;
+  max-height: clamp(350px, 47vh, 410px) !important;
+}
+
+.track-preview-card>.container {
+  height: 100%;
+}
+
+.track-preview-card .ranking-podium-card,
+.track-preview-card .queue-preview-card {
+  height: 100%;
+}
+
+.track-preview-card .ranking-podium-card,
+.track-preview-card .queue-preview-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.track-preview-card .ranking-podium-body,
+.track-preview-card .queue-preview-body {
+  min-height: 0;
+  height: auto !important;
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .track-route {
+    padding: 0;
+  }
+
+  .track-page > .row {
+    overflow: hidden;
+  }
+
+  .track-page .track-mb-5 {
+    min-height: 0;
+    margin-bottom: 0 !important;
+    overflow: hidden;
+  }
 }

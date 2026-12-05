@@ -73,19 +73,25 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid rgba(255, 244, 194, 0.2);
-  border-radius: 50%;
-  background: #1f2340;
-  color: #fff4c2;
+  border: 1px solid rgba(199, 199, 216, 0.22);
+  border-radius: 8px;
+  background: rgba(46, 48, 89, 0.28);
+  color: #aaaac0;
   cursor: pointer;
   opacity: 0.9;
 }
 
 .chat-actions-toggle:hover,
 .chat-actions-toggle:focus-visible {
-  background: #5da2ba;
-  color: #fff;
+  border-color: rgba(255, 218, 106, 0.58);
+  background: rgba(46, 48, 89, 0.75);
+  color: #fff4c2;
   opacity: 1;
+}
+
+.chat-actions-toggle:focus-visible {
+  outline: 2px solid #ffda6a;
+  outline-offset: 2px;
 }
 
 .chat-message-actions-popover {
@@ -94,23 +100,27 @@
   bottom: calc(100% + 6px);
   z-index: 25;
   display: flex;
+  min-width: 190px;
   width: max-content;
-  max-width: min(280px, calc(100vw - 32px));
+  max-width: min(260px, calc(100vw - 16px));
   flex-direction: column;
-  gap: 5px;
-  padding: 8px;
-  border: 1px solid rgba(255, 218, 106, 0.22);
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid rgba(73, 76, 128, 0.75);
   border-radius: 10px;
-  background: #0d0e1c;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+  background: #17182b;
   color: #fff4c2;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
   font-size: 0.8rem;
 }
 
 .chat-message-actions-popover button {
-  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   background: transparent;
   color: inherit;
   text-align: left;
@@ -118,7 +128,8 @@
 
 .chat-message-actions-popover button:hover,
 .chat-message-actions-popover button:focus-visible {
-  background: rgba(93, 162, 186, 0.3);
+  outline: none;
+  background: rgba(73, 76, 128, 0.35);
 }
 
 .chat-moderation-error {

@@ -70,36 +70,32 @@ const LoginPopup: React.FC<LoginPopupProps> = ( { onHide, show = true } ) => {
                 Escolha uma forma de fazer login
               </h1>
               <Container className='px-0'>
-                { /* Botão para login com Spotify Premium */ }
-                <Button
-                  className='menu-button menu-button-spotify mt-2' // Classe para estilização
-                  onClick={ handleClick } // Função chamada ao clicar no botão
-                  variant='primary' // Cor do botão
-                >
-                  <FaSpotify aria-hidden='true' size={ 20 } />
-                Entrar Com Spotify Premium
-                </Button>
-                { /* Tooltip explicativo sobre o Spotify Premium */ }
-                <OverlayTrigger
-                  overlay={
-                  // Mensagem que aparece ao passar o mouse
-                    <Tooltip>
-                    É necessário ter uma conta Spotify Premium porque a versão gratuita não permite adicionar músicas à fila.
-                    </Tooltip>
-                  }
-                  placement='bottom-start' // Posição do tooltip
-                >
-                  <span className='ms-2'>
-                    { /* Ícone de ajuda */ }
-                    <FaQuestionCircle className='login-popup-faquestioncircle'
-                    // Estilização do ícone de ajuda
-                      style={ {
-                        color: '#ffffff',
-                        position: 'absolute',
-                      } }
-                    />
-                  </span>
-                </OverlayTrigger>
+                <div className='login-popup-spotify-row'>
+                  { /* Botão para login com Spotify Premium */ }
+                  <Button
+                    className='menu-button menu-button-spotify mt-2' // Classe para estilização
+                    onClick={ handleClick } // Função chamada ao clicar no botão
+                    variant='primary' // Cor do botão
+                  >
+                    <FaSpotify aria-hidden='true' size={ 20 } />
+                  Entrar Com Spotify Premium
+                  </Button>
+                  { /* Tooltip explicativo sobre o Spotify Premium */ }
+                  <OverlayTrigger
+                    overlay={
+                    // Mensagem que aparece ao passar o mouse
+                      <Tooltip className='custom-modal login-popup-tooltip'>
+                      É necessário ter uma conta Spotify Premium porque a versão gratuita não permite adicionar músicas à fila.
+                      </Tooltip>
+                    }
+                    placement='top-start' // Posição do tooltip
+                  >
+                    <span className='login-popup-tooltip-trigger'>
+                      { /* Ícone de ajuda */ }
+                      <FaQuestionCircle className='login-popup-faquestioncircle' />
+                    </span>
+                  </OverlayTrigger>
+                </div>
               </Container>
               { /* Botão para login com YT Music (em breve) */ }
               <Button

@@ -1,7 +1,7 @@
 import type { HeaderProps } from '../../types/components/Shared';
 import '../../styles/shared/Header.css';
 import { useCallback , useEffect, useState, useRef, lazy, Suspense } from 'react';
-import { Button, Container, Image, Navbar, Spinner } from 'react-bootstrap';
+import { Button, Container, Image, Navbar } from 'react-bootstrap';
 import { FaBars, FaCog, FaShareAlt } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import Menu from './Menu';
@@ -60,7 +60,7 @@ const Header: React.FC<HeaderProps> = ( { currentRanking, dj, isSlideMenuOpen, o
     <Container
       className='text-center text-light' // Classe para centralizar o texto e definir a cor do texto
     >
-      <Suspense fallback={ <Spinner /> }>
+      <Suspense fallback={ null }>
         { /* Modal para compartilhar a pista ou mostrar detalhes da pista */ }
         <ShareTrackPopup
           show={ showShareTrackPopup }

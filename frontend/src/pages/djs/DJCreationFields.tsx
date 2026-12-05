@@ -10,11 +10,14 @@ const DJCreationFields: React.FC<DJCreationFieldsProps> = ( {
   onCharacterChange,
   onDJNameChange,
   onKeyDown,
+  trackSettingsButton,
   trackName = '',
 } ) => {
   const [ showCharacterPopup, setShowCharacterPopup ] = useState( false );
   const [ hasInteractedWithAvatar, setHasInteractedWithAvatar ] = useState( false );
   const characterRef = useRef<HTMLDivElement>( null );
+  const normalizedDJNameLength = djName.trim().length;
+  const isDJNameValid = normalizedDJNameLength >= 3 && normalizedDJNameLength <= 16;
 
   const openCharacterPopup = () => {
     setHasInteractedWithAvatar( true );
@@ -26,6 +29,7 @@ const DJCreationFields: React.FC<DJCreationFieldsProps> = ( {
       <div className='djcreation-fields-wrapper'
 
       >
+        { trackSettingsButton }
         <div
           aria-label='Escolher avatar do DJ'
           className='avatar-picker'
@@ -78,7 +82,7 @@ const DJCreationFields: React.FC<DJCreationFieldsProps> = ( {
           <small className='djcreation-fields-small'
 
           >
-            Você será o administrador da pista
+            Você será o dono da pista
           </small>
         </div>
       </div>
@@ -87,7 +91,7 @@ const DJCreationFields: React.FC<DJCreationFieldsProps> = ( {
 
         >
           🎧 Seu Vulgo
-          { djName.length >= 3 && djName.length <= 16 && (
+          { isDJNameValid && (
             <span className='djcreation-fields-label-4'>✓</span>
           ) }
         </Form.Label>
@@ -103,13 +107,16 @@ const DJCreationFields: React.FC<DJCreationFieldsProps> = ( {
           value={ djName }
         />
         <div className='djcreation-fields-wrapper-2'>
-          <small className='djcreation-fields-small-2' style={ { color: djName.length < 3 ? '#ff6b6b' : '#00d4aa' } }>
-            { djName.length }/16
+          <small className='djcreation-fields-small-2' style={ { color: isDJNameValid ? '#00d4aa' : '#ff6b6b' } }>
+            { normalizedDJNameLength }/16
           </small>
-          { djName.length > 0 && djName.length < 3 && (
+          { normalizedDJNameLength > 0 && normalizedDJNameLength < 3 && (
             <small className='djcreation-fields-small-3'>Mínimo 3 caracteres</small>
           ) }
-          { djName.length >= 3 && (
+          { normalizedDJNameLength > 16 && (
+            <small className='djcreation-fields-small-3'>Máximo 16 caracteres</small>
+          ) }
+          { isDJNameValid && (
             <small className='djcreation-fields-small-4'>✓</small>
           ) }
         </div>

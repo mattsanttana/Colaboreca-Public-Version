@@ -55,7 +55,7 @@ const AddMusicConfirmationPopup: React.FC<AddMusicConfirmationPopupProps> = ( { 
             { /* Tooltip para explicar a ausência da prévia */ }
             <OverlayTrigger
               overlay={
-                <Tooltip>
+                <Tooltip className='custom-modal'>
                     Normalmente oferecemos uma prévia da música para você confirmar se
                     é a que deseja adicionar à fila, mas este recurso não está disponível no momento.
                     Clique no botão para ouvi-la diretamente no Spotify!

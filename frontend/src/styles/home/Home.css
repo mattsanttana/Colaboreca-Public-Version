@@ -30,3 +30,299 @@
   width: 100%;
   max-width: 300px;
 }
+
+/* Aproveita melhor o espaço vertical dos celulares maiores, como 440x956. */
+@media (min-width: 421px) and (max-width: 480px) and (min-height: 850px) {
+  .home-container {
+    padding: 2rem 1.5rem;
+  }
+
+  .home-image {
+    max-width: 240px;
+    margin-bottom: 2rem !important;
+  }
+
+  .home-text {
+    max-width: 360px;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .home-wrapper {
+    max-width: 360px;
+    gap: 1rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.75rem 1rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* Aproveita melhor o espaço vertical do iPhone 16 em retrato (393x852). */
+@media (min-width: 371px) and (max-width: 420px) and (min-height: 750px) and (max-height: 900px) {
+  .home-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .home-image {
+    max-width: 220px;
+    margin-bottom: 1.75rem !important;
+  }
+
+  .home-text {
+    max-width: 340px;
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .home-wrapper {
+    max-width: 340px;
+    gap: 0.9rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Aproveita melhor o espaço do Pixel 9 em retrato (412x924). */
+@media (min-width: 401px) and (max-width: 420px) and (min-height: 850px) and (max-height: 1000px) {
+  .home-container {
+    padding: 1.75rem 1rem;
+  }
+
+  .home-image {
+    max-width: 230px;
+    margin-bottom: 1.9rem !important;
+  }
+
+  .home-text {
+    max-width: 360px;
+    font-size: 1.05rem;
+    margin-bottom: 1.9rem;
+  }
+
+  .home-wrapper {
+    max-width: 360px;
+    gap: 1rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.75rem 1rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* Mantém o título da home em uma única linha nos celulares menores. */
+@media (max-width: 420px) {
+  .home-title {
+    white-space: nowrap;
+    font-size: clamp(1.65rem, 7vw, 1.9rem);
+    letter-spacing: -0.04em;
+  }
+}
+
+/* Aproveita melhor o espaço do Samsung Galaxy A55 em retrato (360x800). */
+@media (min-width: 351px) and (max-width: 370px) and (min-height: 750px) and (max-height: 850px) {
+  .home-container {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .home-image {
+    max-width: 210px;
+    margin-bottom: 1.6rem !important;
+  }
+
+  .home-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .home-text {
+    max-width: 320px;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-wrapper {
+    max-width: 320px;
+    gap: 0.85rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Aproveita melhor o espaço do iPad Mini em retrato (768x1024). */
+@media (min-width: 600px) and (max-width: 820px) and (min-height: 900px) and (max-height: 1200px) {
+  .home-container {
+    max-width: 680px;
+    padding: 2.5rem 2rem;
+  }
+
+  .home-image {
+    max-width: 280px;
+    margin-bottom: 2.5rem !important;
+  }
+
+  .home-title {
+    font-size: 2.8rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .home-text {
+    max-width: 560px;
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .home-wrapper {
+    max-width: 500px;
+    gap: 1.25rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.9rem 1.25rem;
+    font-size: 1.15rem;
+  }
+}
+
+/* Aproveita melhor o espaço do iPad Pro 13 em retrato (1032x1376). */
+@media (min-width: 821px) and (max-width: 1100px) and (min-height: 1200px) and (max-height: 1500px) {
+  .home-container {
+    max-width: 900px;
+    padding: 3.5rem 3rem;
+  }
+
+  .home-image {
+    max-width: 340px;
+    margin-bottom: 3rem !important;
+  }
+
+  .home-title {
+    font-size: 3.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-text {
+    max-width: 760px;
+    font-size: 1.45rem;
+    margin-bottom: 3rem;
+  }
+
+  .home-wrapper {
+    max-width: 680px;
+    gap: 1.5rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 1rem 1.5rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* Aproveita melhor o iPad Pro 13 na horizontal (1376x1032). */
+@media (orientation: landscape) and (min-width: 1101px) and (max-width: 1500px) and (min-height: 900px) and (max-height: 1200px) {
+  .home-container {
+    max-width: 1050px;
+    padding: 3rem 4rem;
+  }
+
+  .home-image {
+    max-width: 360px;
+    margin-bottom: 2.75rem !important;
+  }
+
+  .home-title {
+    font-size: 3.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .home-text {
+    max-width: 850px;
+    font-size: 1.4rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .home-wrapper {
+    max-width: 760px;
+    gap: 1.25rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 1rem 1.5rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* Ajuste para o Nest Hub Max em 1280x800. */
+@media (orientation: landscape) and (min-width: 1100px) and (max-width: 1400px) and (min-height: 700px) and (max-height: 850px) {
+  .home-container {
+    max-width: 1000px;
+    padding: 2rem 3rem;
+  }
+
+  .home-image {
+    max-width: 300px;
+    margin-bottom: 1.75rem !important;
+  }
+
+  .home-title {
+    font-size: 3rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .home-text {
+    max-width: 800px;
+    font-size: 1.2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .home-wrapper {
+    max-width: 700px;
+    gap: 1rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.8rem 1.25rem;
+    font-size: 1.15rem;
+  }
+}
+
+/* Aproveita melhor o iPad Mini na horizontal (1024x768). */
+@media (orientation: landscape) and (min-width: 821px) and (max-width: 1099px) and (min-height: 650px) and (max-height: 850px) {
+  .home-container {
+    max-width: 820px;
+    padding: 2.5rem 3rem;
+  }
+
+  .home-image {
+    max-width: 300px;
+    margin-bottom: 2.25rem !important;
+  }
+
+  .home-title {
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .home-text {
+    max-width: 680px;
+    font-size: 1.3rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .home-wrapper {
+    max-width: 600px;
+    gap: 1.25rem !important;
+  }
+
+  .home-wrapper .btn {
+    padding: 0.9rem 1.25rem;
+    font-size: 1.2rem;
+  }
+}

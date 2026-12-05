@@ -15,7 +15,9 @@ const CharactersSelectPopup: React.FC<CharactersSelectPopupProps> = ( { show, se
 
   return (
     <Modal
-      className='custom-modal' // Classe personalizada para o modal
+      centered
+      className='custom-modal characters-select-popup' // Classe personalizada para o modal
+      dialogClassName='characters-select-popup-dialog'
       onHide={ onHide } // Função chamada ao fechar o modal
       scrollable
       show={ show } // Estado que controla se o modal está visível
@@ -47,12 +49,7 @@ const CharactersSelectPopup: React.FC<CharactersSelectPopupProps> = ( { show, se
                 className='image-style characters-select-popup-image-style' // Classe para aplicar estilo à imagem
                 onClick={ handleClickCharacter } // Evento de clique que chama a função handleClickCharacter
                 src={ character } // Caminho da imagem do personagem
-                // Estilo da imagem
-                style={ {
-                  height: '100px',
-                  margin: '10px',
-                  width: '100px',
-                } }/>
+              />
             </Col>
           ) ) }
         </Row>

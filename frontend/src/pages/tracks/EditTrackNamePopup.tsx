@@ -2,23 +2,24 @@ import type { EditTrackNamePopupProps } from '../../types/components/Tracks';
 import '../../styles/tracks/EditTrackNamePopup.css';
 import { useState, useEffect, lazy, Suspense  } from 'react';
 import { Button, Modal, Form, Spinner } from 'react-bootstrap';
-import useTrack from '../../utils/tracks/useTrack';
 
 const MessagePopup = lazy( () => import( '../shared/MessagePopup' ) ); // Componente que não precisa ser carregado inicialmente
 
 // Props recebidas
 // Componente do popup de informações da pista
-const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, setTrackName, show, token, trackName } ) => {
-  const [ editedTrackName, setEditedTrackName ] = useState( '' ); // Estado responsável por armazenar o nome editado da pista
+const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, onTrackNameChange, show, trackName } ) => {
+  const [ editedTrackName, setEditedTrackName ] = useState( trackName ); // Estado responsável por armazenar o nome editado da pista
   const [ buttonDisabled, setButtonDisabled ] = useState( false ); // Estado responsável por habilitar/desabilitar o botão
   const [ popupMessageData, setPopupMessageData ] = useState( { message: '', redirectTo: '', show: false } ); // Estado responsável por armazenar os dados do popup de mensagem
 
-  const trackActions = useTrack(); // Hook personalizado para ações relacionadas à pista
+  useEffect( () => {
+    if ( show ) setEditedTrackName( trackName );
+  }, [ show, trackName ] );
 
   // UseEffect pra verificar se o nome é muito longo, muito curto ou se é igual ao já definido e habilitar/desabilitar o botão dependendo disso
   useEffect( () => {
     const isSameAsTrack = trackName === editedTrackName; // Verifica se o nome editado é igual ao nome da pista
-    const isNameTooShort = editedTrackName.length < 3; // Verifica se o nome editado é muito curto
+    const isNameTooShort = editedTrackName.trim().length < 3; // Verifica se o nome editado é muito curto
     const isNameTooBig = editedTrackName.length > 32; // Verifica se o nome editado é muito longo
 
     setButtonDisabled( isSameAsTrack || isNameTooShort || isNameTooBig ); // Habilita/desabilita o botão dependendo das condições
@@ -32,7 +33,6 @@ const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, setTra
 
   // Função para fechar o popup
   const handleClosePopup = () => {
-    setEditedTrackName( trackName ); // Reseta o nome editado para o nome original da pista
     onHide( false ); // Fecha o popup
   };
 
@@ -44,9 +44,9 @@ const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, setTra
   };
 
   // Função para salvar as alterações feitas no nome da pista
-  const handleSaveChanges = async () => {
+  const handleSaveChanges = () => {
     // Verifica se o nome editado está vazio
-    if ( !editedTrackName ) {
+    if ( !editedTrackName.trim() ) {
       // Caso esteja vazio, exibe uma mensagem de erro
       setPopupMessageData( {
         message: 'O nome da pista não pode estar vazio', // Mensagem de erro
@@ -56,21 +56,8 @@ const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, setTra
       return;
     }
 
-    const response = await trackActions.updateTrack( editedTrackName, token ?? '' ); // Atualiza o nome da pista
-
-    // Verifica se a resposta da atualização foi bem-sucedida
-    if ( response?.status === 200 ) {
-      onHide( false ); // Fecha o popup
-      setTrackName( editedTrackName ); // Atualiza o nome da pista
-      // Caso contrário
-    } else {
-      // exibe uma mensagem de erro
-      setPopupMessageData( {
-        message: 'Erro ao tentar editar a pista, tente novamente em alguns minutos', // Mensagem de erro
-        redirectTo: '', // Não redireciona
-        show: true, // Exibe o popup
-      } );
-    }
+    onTrackNameChange( editedTrackName.trim() );
+    onHide( false ); // Fecha o popup
   };
 
   return (
@@ -107,13 +94,8 @@ const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, setTra
               className='text-center edit-track-name-popup-control' // Classe para centralizar o texto
               onChange={ handleChange } // Função para atualizar o nome editado
               onKeyDown={ handleKeyDown } // Função para lidar com o evento de tecla pressionada
-              // Estilo do campo de texto
-              style={ {
-                color: 'white',
-                border: '1px solid white',
-              } }
               type='text' // Tipo do campo de texto
-              value={ editedTrackName || trackName } // Valor do campo de texto (nome editado ou nome original)
+              value={ editedTrackName } // Valor do nome que será aplicado ao salvar as configurações
             />
           </Form.Group>
         </Form>
@@ -130,7 +112,7 @@ const EditTrackNamePopup: React.FC<EditTrackNamePopupProps> = ( { onHide, setTra
             onClick={ handleSaveChanges } // Função para salvar as alterações
             variant='primary' // Cor do botão
           >
-              Salvar
+              Aplicar nome
           </Button>
         </>
       </Modal.Footer>

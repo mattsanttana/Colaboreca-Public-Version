@@ -78,7 +78,7 @@ const Vote: React.FC<VotePopupProps> = ( { djPlayingNow, onHide, show, playingNo
           <OverlayTrigger
             overlay={
               // Tooltip com informações sobre os votos
-              <Tooltip>
+              <Tooltip className='custom-modal'>
                 Como funcionam os votos?
 
                 Hino: +3 pontos

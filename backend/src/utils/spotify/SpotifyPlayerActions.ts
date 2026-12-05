@@ -1,5 +1,15 @@
 import axios from 'axios';
 
+export class SpotifyPlayerError extends Error {
+  constructor(
+    message: string,
+    public readonly statusCode?: number,
+  ) {
+    super( message );
+    this.name = 'SpotifyPlayerError';
+  }
+}
+
 export default class SpotifyPlayerActions {
   static async getPlaybackState( token: string ) {
     try {
@@ -50,17 +60,13 @@ export default class SpotifyPlayerActions {
 
       return response.data; // Retornar a fila de reprodução
     } catch ( error ) {
-      // Se ocorrer um erro, exiba no console e retorne uma mensagem de erro
-      console.error( error );
-      if ( error instanceof Error ) {
-        return { status: 'ERROR', data: { message: error.message } };
-      } else {
-        return { status: 'ERROR', data: { message: 'An unknown error occurred' } };
-      }
+      const message = error instanceof Error ? error.message : 'Unknown Spotify queue error';
+      const statusCode = axios.isAxiosError( error ) ? error.response?.status : undefined;
+      throw new SpotifyPlayerError( message, statusCode );
     }
   }
 
-  static async addTrackToQueue( token: string, trackURI: string ) {
+  static async addTrackToQueue( token: string, trackURI: string ): Promise<boolean> {
     try {
       // Requisição para adicionar uma música à fila
       const response = await axios.post( 'https://api.spotify.com/v1/me/player/queue', null, {
@@ -72,15 +78,11 @@ export default class SpotifyPlayerActions {
         },
       } );
 
-      return response.data; // Retornar a resposta
+      return response.status >= 200 && response.status < 300;
     } catch ( error ) {
-      // Se ocorrer um erro, exiba no console e retorne uma mensagem de erro
-      console.error( error );
-      if ( error instanceof Error ) {
-        return { status: 'ERROR', data: { message: error.message } };
-      } else {
-        return { status: 'ERROR', data: { message: 'An unknown error occurred' } };
-      }
+      const message = error instanceof Error ? error.message : 'Unknown Spotify queue error';
+      const statusCode = axios.isAxiosError( error ) ? error.response?.status : undefined;
+      throw new SpotifyPlayerError( message, statusCode );
     }
   }
 

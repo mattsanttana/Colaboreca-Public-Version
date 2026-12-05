@@ -38,18 +38,18 @@
 }
 
 .ranking-row {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid rgba(73, 76, 128, 0.38) !important;
   background: linear-gradient(110deg, rgba(25, 26, 49, 0.96), rgba(17, 18, 36, 0.96));
   color: #fff4c2;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.ranking-row:hover {
-  border-color: rgba(255, 218, 106, 0.58) !important;
-  background: linear-gradient(110deg, rgba(55, 56, 91, 0.96), rgba(25, 26, 49, 0.98));
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .ranking-table-wrapper {
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   padding: 0 0.25rem;
 }
@@ -58,9 +58,25 @@
   width: min(100%, 360px);
 }
 
+.ranking-table-search-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
+  background: transparent;
+}
+
 .ranking-list {
+  width: 100%;
+  min-width: 0;
   max-width: none;
   padding: 0;
+}
+
+.ranking-list > .ranking-row > .flex-grow-1 {
+  min-width: 0;
 }
 
 .ranking-dj-name {
@@ -76,6 +92,14 @@
   color: #fff4c2;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.ranking-table-avatar-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 @media (max-width: 767.98px) {
@@ -145,8 +169,6 @@
   left: 0;
   width: 100%;
   z-index: 1;
-  transition: background-color 0.3s ease;
-  cursor: pointer;
 }
 
 .ranking-table-container, #ranking-table-container {

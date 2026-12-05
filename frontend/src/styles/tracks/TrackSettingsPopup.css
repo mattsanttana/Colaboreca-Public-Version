@@ -18,3 +18,163 @@
 .track-settings-popup-p-3-2, #track-settings-popup-p-3-2 {
   background-color: rgba(0, 0, 0, 0.2);
 }
+
+.track-settings-popup-danger-section h6 {
+  color: #fff4c2;
+}
+
+.track-settings-popup-danger-section .track-settings-popup-p-3 {
+  border: 1px solid rgba(255, 183, 3, 0.25);
+  background-color: rgba(73, 39, 63, 0.35);
+}
+
+.track-settings-popup-danger-description {
+  color: rgba(245, 247, 250, 0.72);
+}
+
+.track-settings-popup-edit-button {
+  color: #fff4c2;
+  border-color: rgba(255, 183, 3, 0.45);
+}
+
+.track-settings-popup-edit-button:hover,
+.track-settings-popup-edit-button:focus-visible {
+  color: #fff4c2;
+  border-color: #ffda6a;
+  background-color: rgba(255, 183, 3, 0.12);
+}
+
+.track-settings-popup-track-name {
+  color: #fff4c2 !important;
+  border-color: rgba(255, 183, 3, 0.45) !important;
+  background-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+.track-settings-popup-body .form-label,
+.track-settings-popup-body .form-check-label {
+  color: #fff4c2;
+}
+
+.track-settings-popup-body .btn-outline-light,
+.track-settings-popup-dialog .modal-footer .btn-outline-light {
+  color: #fff4c2;
+  border-color: rgba(255, 183, 3, 0.45);
+}
+
+.track-settings-popup-body .btn-outline-light:hover,
+.track-settings-popup-body .btn-outline-light:focus-visible,
+.track-settings-popup-dialog .modal-footer .btn-outline-light:hover,
+.track-settings-popup-dialog .modal-footer .btn-outline-light:focus-visible {
+  color: #fff4c2;
+  border-color: #ffda6a;
+  background-color: rgba(255, 183, 3, 0.12);
+}
+
+/* Usa a mesma centralização vertical do popup de seleção de avatar. */
+.custom-modal .track-settings-popup-dialog {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+@media (max-width: 480px) {
+  .custom-modal .track-settings-popup-dialog {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    margin: auto;
+  }
+
+  .custom-modal .track-settings-popup-dialog .modal-content {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .track-settings-popup-custom-modal-header {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .track-settings-popup-custom-modal-header .modal-title {
+    font-size: 1rem;
+  }
+
+  .track-settings-popup-body {
+    max-height: calc(100dvh - 178px);
+    padding: 0.5rem 0.65rem !important;
+  }
+
+  .track-settings-popup-body section {
+    margin-bottom: 1rem !important;
+  }
+
+  .track-settings-popup-body .track-settings-popup-p-3,
+  .track-settings-popup-body .track-settings-popup-p-3-2 {
+    padding: 0.75rem !important;
+  }
+
+  .track-settings-popup-dialog .modal-footer {
+    gap: 0.4rem;
+    padding: 0.5rem 0.65rem 0.65rem;
+  }
+
+  .track-settings-popup-dialog .modal-footer .btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .track-settings-popup-dialog {
+    width: min(520px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    height: 85dvh;
+    max-height: 85dvh;
+    margin: auto;
+  }
+
+  .track-settings-popup-dialog .modal-content {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .track-settings-popup-body {
+    min-height: 0;
+    max-height: calc(85dvh - 150px);
+    overflow-y: auto;
+  }
+}
+
+/* Popup de configurações maior para o iPad Pro 13 em retrato (1032x1376). */
+@media (orientation: portrait) and (min-width: 821px) and (max-width: 1100px) and (min-height: 1200px) and (max-height: 1500px) {
+  .custom-modal .track-settings-popup-dialog {
+    width: min(90vw, 900px);
+    max-width: 900px;
+    max-height: 82dvh;
+    margin: auto !important;
+  }
+
+  .custom-modal .track-settings-popup-dialog .modal-content {
+    max-height: 82dvh;
+  }
+
+  .track-settings-popup-custom-modal-header {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .track-settings-popup-custom-modal-header .modal-title {
+    font-size: 1.5rem;
+  }
+
+  .track-settings-popup-body {
+    max-height: calc(82dvh - 11rem);
+    padding: 1.25rem 1.5rem !important;
+    font-size: 1.1rem;
+  }
+
+  .track-settings-popup-dialog .modal-footer {
+    padding: 1rem 1.5rem;
+  }
+
+  .track-settings-popup-dialog .modal-footer .btn {
+    padding: 0.65rem 1rem;
+    font-size: 1rem;
+  }
+}

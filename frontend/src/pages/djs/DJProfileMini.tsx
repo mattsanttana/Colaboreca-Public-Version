@@ -11,6 +11,14 @@ const DJProfileMini: React.FC<DJProfileMiniProps> = ( { currentRanking, dj, onEd
 
   if ( !dj ) {return null;}
 
+  const podiumClass = dj.ranking === 1
+    ? 'podium-gold'
+    : dj.ranking === 2
+      ? 'podium-silver'
+      : dj.ranking === 3
+        ? 'podium-bronze'
+        : '';
+
   return (
     <Col className='d-flex flex-column align-items-center dj-profile-mini'>
       { /* Wrapper para posicionar rank sobre a imagem */ }
@@ -28,7 +36,7 @@ const DJProfileMini: React.FC<DJProfileMiniProps> = ( { currentRanking, dj, onEd
         ) }
         <Image
           alt={ `Personagem do DJ ${ dj?.djName }` }
-          className='img-fluid rounded-circle mb-3 profile-avatar djprofile-mini-profile-avatar'
+          className={ `img-fluid rounded-circle mb-3 profile-avatar djprofile-mini-profile-avatar ${ podiumClass }` }
           src={ dj?.characterPath }
 
         />

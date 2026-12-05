@@ -36,12 +36,20 @@
 }
 
 .dj-profile-card {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
   padding: 1.5rem 1rem;
   overflow: hidden;
+}
+
+.dj-profile-options {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
 }
 
 .dj-profile-overview {
@@ -51,7 +59,9 @@
   gap: 1.25rem;
   flex: 0 0 auto;
   min-height: 330px;
+  box-sizing: border-box;
   margin-bottom: 1rem;
+  padding-top: 2.25rem;
 }
 
 .dj-profile-overview>.dj-profile-mini {
@@ -86,6 +96,7 @@
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     gap: 1rem;
+    padding-top: 2.25rem;
   }
 .dj-profile-overview>.dj-profile-mini {
     max-width: 560px;

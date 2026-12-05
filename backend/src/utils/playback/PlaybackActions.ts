@@ -19,7 +19,7 @@ export default class PlaybackActions {
       // Adicionar informações da música
       const responseTrack = {
         id: spotifyTrack.id,
-        cover: spotifyTrack.album.images[0].url,
+        cover: spotifyTrack.album?.images?.[0]?.url ?? '',
         musicName: spotifyTrack.name,
         artists: spotifyTrack.artists.map( ( artist ) => artist.name ).join( ', ' ),
       };
@@ -115,7 +115,7 @@ export default class PlaybackActions {
     // Retornar a música com a informação do DJ que a adicionou
     return {
       musicId: colaborecaMusic?.id,
-      cover: currentMusic?.album.images[0].url,
+      cover: currentMusic?.album?.images?.[0]?.url,
       musicName: currentMusic?.name,
       artists: currentMusic?.artists.map( ( artist ) => artist.name ),
       djId: colaborecaMusic?.djId,

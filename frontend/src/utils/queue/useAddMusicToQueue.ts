@@ -119,22 +119,39 @@ const useAddMusicToQueue = (
             redirectTo: '',
             show: true,
           } );
-        } else if ( addMusic?.status === 401 ) {
+        } else if ( addMusic?.status === 401 &&
+          addMusic.data?.message === 'DJ already has the maximum number of songs in the queue' ) {
           setPopupMessageData( {
             message: 'Você atingiu o limite de músicas na fila. Aguarde até que uma seja tocada.',
             redirectTo: '',
             show: true,
           } );
-        }
-        if ( addMusic?.status === 409 ) {
+        } else if ( addMusic?.status === 409 ) {
           setPopupMessageData( {
             message: 'Essa música já está na fila, por favor escolha outra.',
+            redirectTo: '',
+            show: true,
+          } );
+        } else if ( addMusic?.status === 503 ) {
+          setPopupMessageData( {
+            message: 'O Spotify está inativo ou sem dispositivo disponível. Inicie a reprodução no Spotify e tente novamente.',
+            redirectTo: '',
+            show: true,
+          } );
+        } else {
+          setPopupMessageData( {
+            message: 'O Spotify não conseguiu adicionar a música. Tente novamente em instantes.',
             redirectTo: '',
             show: true,
           } );
         }
       } catch ( error ) {
         console.error( error );
+        setPopupMessageData( {
+          message: 'Não foi possível adicionar a música. Verifique sua conexão e tente novamente.',
+          redirectTo: '',
+          show: true,
+        } );
       } finally {
         setIsAddingTrack( false );
       }

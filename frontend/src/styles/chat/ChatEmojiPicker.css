@@ -51,8 +51,8 @@
   --epr-dark-search-input-bg-color: #16172b;
   --epr-dark-search-input-bg-color-active: #212529;
   --epr-dark-category-label-bg-color: rgba(13, 14, 28, 0.9);
-  --epr-dark-picker-border-color: rgba(255, 218, 106, 0.22);
-  --epr-dark-bg-color: #0d0e1c;
+  --epr-dark-picker-border-color: rgba(73, 76, 128, 0.75);
+  --epr-dark-bg-color: #17182b;
   --epr-dark-category-icon-active-color: #ffda6a;
   --epr-dark-category-icon-inactive-color: #c7c7d8;
   --epr-dark-skin-tone-picker-menu-color: #16172b;
@@ -68,8 +68,8 @@
   height: 120px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 218, 106, 0.22);
+  border: 1px solid rgba(73, 76, 128, 0.75);
   border-radius: 10px;
-  background: #0d0e1c;
+  background: #17182b;
   color: #fff4c2;
 }

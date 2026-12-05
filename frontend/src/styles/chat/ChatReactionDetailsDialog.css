@@ -10,23 +10,57 @@
 }
 
 .chat-reaction-details {
+  position: relative;
+  isolation: isolate;
   width: min(360px, 100%);
   max-height: min(440px, 80vh);
   overflow: hidden;
-  border: 1px solid rgba(255, 218, 106, 0.3);
+  border: 2px solid transparent;
   border-radius: 12px;
-  background: #111226;
+  background: linear-gradient(90deg, #1f2340, #3a5a7a, #0d3a5a, #1a5a7f) padding-box;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   color: #fff;
 }
 
+.chat-reaction-details::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #fff4c2, #ffb703, #c99700, #ffda6a);
+  content: '';
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
 .chat-reaction-details-header {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: none;
   color: #fff4c2;
+}
+
+.chat-reaction-details-header::after {
+  position: absolute;
+  right: 10%;
+  bottom: 0;
+  left: 10%;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to right, #fff4c2, #ffb703, #c99700, #ffda6a);
+  content: '';
 }
 
 .chat-reaction-details-header button {
@@ -48,6 +82,8 @@
 }
 
 .chat-reaction-details-list {
+  position: relative;
+  z-index: 1;
   display: flex;
   max-height: 360px;
   flex-direction: column;

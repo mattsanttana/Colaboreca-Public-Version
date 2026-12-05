@@ -76,6 +76,7 @@ const Chat: React.FC<ChatProps> = ( { token } ) => {
           previousRanking={ previousRanking }
           show={ showRankingChangePopup }
           trackName={ trackName }
+          trackToken={ token }
         />
         <VotePopup
           djPlayingNow={ djPlayingNow }

@@ -32,38 +32,49 @@ export default class VoteScoringService {
 
       // Se a música não for encontrada, desfaz a transação e retorna uma mensagem de erro
       if ( !music || !music.id ) {
+        await transaction.rollback();
         return { status: 'OK', data: { message: 'Music not found' } }; // Retorna uma mensagem de erro
       }
 
-      const score = getDJScore( music ); // Calcula o score do DJ
+      // Evita aplicar os pontos mais de uma vez para a mesma música.
+      if ( music.pointsApllied ) {
+        await transaction.rollback();
+        return { status: 'OK', data: { message: 'Music points already applied' } };
+      }
 
-      if ( score.newScore !== 0 ) {
+      // O DJ pode ter sido removido depois que a música entrou na fila. Ainda
+      // assim, os bônus dos votos devem ser aplicados aos DJs existentes.
+      const allDJs = await this.djModel.findAll( { trackId }, { transaction } );
+      const ownerDJ = allDJs.find( dj => dj.id === music.djId );
+      const votes = music.votes ?? [];
+      const score = getDJScore( {
+        ...music,
+        votes,
+        dj: ownerDJ ?? music.dj,
+      } ); // Calcula o score do DJ
+
+      if ( ownerDJ && score.newScore !== ownerDJ.score ) {
         const updateDJSCORE = await this.djModel.update( { score: score.newScore }, { id: music.djId }, { transaction } ); // Atualiza o score do DJ
 
-        // Se a atualização do score do DJ não for bem-sucedida, desfaz a transação e retorna uma mensagem de erro
         if ( !updateDJSCORE || !updateDJSCORE[0] ) {
-          transaction.rollback(); // Rollback da transação
-          return { status: 'ERROR', data: { message: 'An error occurred while updating DJ score' } }; // Retorna uma mensagem de erro
+          console.warn( `DJ ${music.djId} was removed before scoring music ${music.id}` );
         }
       }
 
-      const allDJs = await this.djModel.findAll( { trackId }, { transaction } ); // Busca todos os DJs
-
       // Aplicar 0.50 pontos para DJs que votaram na música com o voto majoritário e 0.25 para os demais que votaram
-      const votes = music.votes ?? []; // Pega os votos da música
+      // Pega os votos da música
       const votingDJs = allDJs.filter( dj => votes.some( vote => vote.djId === dj.id ) ); // Filtra os DJs que votaram na música
 
       // Atualizar o score de todos os DJs que votaram na música
       for ( const dj of votingDJs ) {
         const djVote = votes.find( vote => vote.djId === dj.id ); // Busca o voto do DJ
-        const newScore = ( dj.score ?? 0 ) + ( djVote?.vote && score.majorityVote.includes( djVote.vote ) ? 15 : 5 ); // Calcula o novo score
+        const baseScore = dj.id === ownerDJ?.id ? score.newScore : dj.score ?? 0;
+        const newScore = baseScore + ( djVote?.vote && score.majorityVote.includes( djVote.vote ) ? 15 : 5 ); // Calcula o novo score
 
         const updateDJSCORE = await this.djModel.update( { score: newScore }, { id: dj.id }, { transaction } ); // Atualiza o score do DJ
 
-        // Se a atualização do score do DJ não for bem-sucedida, desfaz a transação e retorna uma mensagem de erro
         if ( !updateDJSCORE || !updateDJSCORE[0] ) {
-          transaction.rollback(); // Rollback da transação
-          return { status: 'ERROR', data: { message: 'An error occurred while updating DJ score' } }; // Retorna uma mensagem de erro
+          console.warn( `DJ ${dj.id} was removed before receiving vote points for music ${music.id}` );
         }
       }
 
@@ -78,18 +89,17 @@ export default class VoteScoringService {
         if ( sortedDJs[i].ranking !== newRanking ) {
           const updateDJRank = await this.djModel.update( { ranking: newRanking }, { id: sortedDJs[i].id }, { transaction } );
 
-          // Se a atualização do ranking do DJ não for bem-sucedida, desfaz a transação e retorna uma mensagem de erro
           if ( !updateDJRank || !updateDJRank[0] ) {
-            await transaction.rollback(); // Rollback da transação
-            return { status: 'ERROR', data: { message: 'An error occurred while updating DJ ranking' } }; // Retorna uma mensagem de erro
+            console.warn( `DJ ${sortedDJs[i].id} was removed before ranking update` );
+            continue;
           }
         }
 
         const djUpdated = await this.djModel.findOne( { id: sortedDJs[i].id }, { transaction } ); // Busca o DJ atualizado
 
         if ( !djUpdated ) {
-          transaction.rollback();
-          return { status: 'ERROR', data: { message: 'An error occurred while updating DJ' } };
+          console.warn( `DJ ${sortedDJs[i].id} was removed before ranking notification` );
+          continue;
         }
 
         const djUpdatedEvent: DJUpdatedSocketEvent = djUpdated;
@@ -100,8 +110,8 @@ export default class VoteScoringService {
 
       // Se a atualização da música não for bem-sucedida, desfaz a transação e retorna uma mensagem de erro
       if ( !updateMusicPointApplied || !updateMusicPointApplied[0] ) {
-        transaction.rollback(); // Desfaz a transação
-        return { status: 'ERROR', data: { message: 'An error occurred while updating music points applied' } }; // Retorna uma mensagem de erro
+        await transaction.rollback(); // Desfaz a transação
+        return { status: 'OK', data: { message: 'Music points already applied' } };
       }
 
       await transaction.commit(); // Comita a transação
@@ -115,9 +125,16 @@ export default class VoteScoringService {
       return { status: 'OK', data: { message: 'Points applied to DJ and ranking updated' } };
     } catch ( error ) {
       // Em caso de erro, rollback a transação, exibe o erro e retorna uma mensagem de erro
-      transaction.rollback();
+      if ( !( transaction as unknown as { finished?: string } ).finished ) {
+        await transaction.rollback();
+      }
       console.error( 'Erro ao aplicar pontos ao DJ:', error );
-      return { status: 'ERROR', data: { message: 'An error occurred while applying points to DJ' } };
+      return {
+        status: 'ERROR',
+        data: {
+          message: error instanceof Error ? error.message : 'An error occurred while applying points to DJ',
+        },
+      };
     }
   }
 }

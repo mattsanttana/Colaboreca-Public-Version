@@ -47,6 +47,7 @@ const Track: React.FC<TrackProps> = ( { token } ) => {
   return (
     // Envolve o componente em um container para lidar com eventos de toque
     <Container
+      className='track-route'
       onTouchEnd={ handleTouchEnd } // Adiciona evento de toque final
       onTouchMove={ handleTouchMove } // Adiciona evento de movimento do toque
       onTouchStart={ handleTouchStart } // Adiciona evento de toque inicial
@@ -67,6 +68,7 @@ const Track: React.FC<TrackProps> = ( { token } ) => {
           previousRanking={ previousRanking } // Envia o ranking anterior como prop
           show={ showRankingChangePopup } // Envia o estado do popup como prop
           trackName={ trackName } // Nome da pista'
+          trackToken={ token }
         />
         { /* Popup de votação */ }
         <VotePopup
@@ -88,7 +90,7 @@ const Track: React.FC<TrackProps> = ( { token } ) => {
           />
         </Container>
       ) : (
-        <Container className='gradient-border'>
+        <Container className='track-page gradient-border'>
           { /* Renderiza o cabeçalho */ }
           <Header
             currentRanking={ djs } // Envia o ranking atual como prop
@@ -138,11 +140,11 @@ const Track: React.FC<TrackProps> = ( { token } ) => {
             </Col>
             { /* Renderiza o componente de pódio e fila de reprodução (somente para telas não-mobiles) */ }
             <Col
-              className='d-none d-xxl-block' // Classe para que a coluna só renderize em telas não-mobiles
+              className='d-none d-xxl-flex flex-column track-preview-column' // Classe para que a coluna só renderize em telas não-mobiles
               md={ 3 } // Largura para telas médias
             >
               { /* Componente de pódio */ }
-              <div className='track-wrapper gradient-border mb-3 card-hover'
+              <div className='track-wrapper track-preview-card gradient-border card-hover'
                 onClick={ () => navigate( `/track/ranking/${ trackId }` ) } // Função para lidar com o clique no pódio
               >
                 <Podium
@@ -153,11 +155,11 @@ const Track: React.FC<TrackProps> = ( { token } ) => {
               </div>
               { /* Componente de pré-visualização da fila */ }
               <div
-                className='gradient-border mb-3 track-wrapper-2' // Classe para estilizar o container da fila
+                className='gradient-border track-preview-card track-wrapper-2' // Classe para estilizar o container da fila
                 // Estilo do container do pódio
               >
                 <QueuePreview
-                  previewQueue={ queue.slice( 0, 5 ) } // Envia a fila de reprodução como prop
+                  previewQueue={ queue.slice( 0, 10 ) } // Envia a fila de reprodução como prop
                   isLoading={ isLoadingQueue } // Envia o estado de carregamento da fila como prop
                   trackId={ trackId }
                   playingNow={ playingNow }

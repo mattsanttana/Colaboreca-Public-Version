@@ -5,6 +5,7 @@
 
 .chat-list-panel {
   --chat-list-panel-bg: #0d0e1c;
+  --chat-suggestions-bg: #1f2340;
   --chat-list-selected-bg: #2e3059;
   --chat-list-hover-bg: rgba(93, 162, 186, 0.3);
   --chat-list-title: #fff4c2;
@@ -57,16 +58,15 @@
   z-index: 20;
   max-height: 220px;
   overflow-y: auto;
-  border: 1px solid rgba(255, 218, 106, 0.22);
+  border: none;
   border-radius: 8px;
-  background: var(--chat-list-panel-bg);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  background: var(--chat-suggestions-bg);
+  box-shadow: none;
 }
 
 .chat-item {
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: var(--chat-list-panel-bg);
+  background: var(--chat-suggestions-bg);
   color: var(--chat-list-title);
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease;
@@ -93,7 +93,6 @@
 .chat-item-2,
 .chat-item-3 {
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 0.55rem;
   background: var(--chat-list-panel-bg);
   color: var(--chat-list-text);
@@ -134,6 +133,7 @@
   flex: 0 0 48px;
   margin-right: 10px;
   border: 1px solid rgba(255, 218, 106, 0.22);
+  background: #1f2340;
   object-fit: cover;
 }
 

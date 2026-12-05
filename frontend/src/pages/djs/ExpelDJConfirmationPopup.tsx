@@ -10,10 +10,10 @@ const ExpelDJConfirmationPopup: React.FC<ExpelDJConfirmationPopupProps> = ( { sh
       </Modal.Header>
       <Modal.Body>Você tem certeza que deseja expulsar este DJ?</Modal.Body>
       <Modal.Footer className='expel-djconfirmation-popup-footer'>
-        <Button variant='secondary' onClick={ onHide }>
+        <Button className='secondary-button' onClick={ onHide }>
           Cancelar
         </Button>
-        <Button variant='danger' onClick={ confirmExpelDJ }>
+        <Button className='danger-button' onClick={ confirmExpelDJ }>
           Expulsar
         </Button>
       </Modal.Footer>

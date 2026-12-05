@@ -10,6 +10,7 @@ import SpotifyActions from '../../utils/spotify/SpotifyActions';
 import socketRooms from '../../utils/socket/socketRooms';
 import { AddMusicToQueueData } from '../../types/tracks/Track';
 import { QueueUpdatedSocketEvent } from '../../interfaces/socket/SocketEvents';
+import { SpotifyPlayerError } from '../../utils/spotify/SpotifyPlayerActions';
 
 export default class PlaybackQueueService {
   constructor(
@@ -25,7 +26,6 @@ export default class PlaybackQueueService {
     authorization: string,
   ) {
     const transaction = await this.sequelize.transaction(); // Iniciar uma transação
-    const io = getSocket(); // Buscar a instância do socket
     const { cover, name, artists, musicURI } = musicData; // Desestruturar os dados da música
 
     try {
@@ -68,6 +68,10 @@ export default class PlaybackQueueService {
       const spotifyToken = await SpotifyActions.refreshAccessToken( track.spotifyToken ); // Atualizar o token do Spotify
 
       const currentQueue = await SpotifyActions.getQueue( spotifyToken ); // Buscar a fila de músicas do Spotify
+      if ( !currentQueue || !Array.isArray( currentQueue.queue ) ) {
+        throw new SpotifyPlayerError( 'Spotify queue response is invalid' );
+      }
+
       const currentQueueURIs = currentQueue?.queue?.map( ( queuedTrack: Music ) => queuedTrack.uri ) ?? []; // Buscar as URIs das músicas na fila
 
       // Verificar se a música já está na fila ou se está tocando no momento
@@ -119,23 +123,44 @@ export default class PlaybackQueueService {
 
       await this.trackModel.update( { updatedAt: new Date() }, { id: trackId }, { transaction } ); // Atualizar a pista
 
-      const spotifyQueue = await SpotifyActions.getQueue( spotifyToken ); // Buscar a fila de músicas do Spotify atualizada
-      const colaborecaQueue = await this.musicModel.findAll( { trackId }, { transaction } ); // Buscar a fila de músicas do Colaboreca atualizada
-      const queue = PlaybackActions.getQueue( spotifyQueue, colaborecaQueue, track.djs, track.trackName, track.ownerDjId ); // Construir a fila completa
-
-      const queueUpdatedEvent: QueueUpdatedSocketEvent = {
-        queue,
-        spotifyQueue: spotifyQueue.queue,
-      };
-      io.to( socketRooms.track( trackId ) ).emit( 'queue updated', queueUpdatedEvent ); // Emitir um evento de atualização da fila
-
       await transaction.commit(); // Confirmar a transação
+
+      try {
+        const spotifyQueue = await SpotifyActions.getQueue( spotifyToken ); // Buscar a fila de músicas do Spotify atualizada
+        if ( !spotifyQueue || !Array.isArray( spotifyQueue.queue ) ) {
+          throw new Error( 'Spotify queue refresh failed after adding the track' );
+        }
+
+        const colaborecaQueue = await this.musicModel.findAll( { trackId } ); // Buscar a fila de músicas do Colaboreca atualizada
+        const queue = PlaybackActions.getQueue( spotifyQueue, colaborecaQueue, track.djs, track.trackName, track.ownerDjId ); // Construir a fila completa
+
+        const queueUpdatedEvent: QueueUpdatedSocketEvent = {
+          queue,
+          spotifyQueue: spotifyQueue.queue,
+        };
+        getSocket().to( socketRooms.track( trackId ) ).emit( 'queue updated', queueUpdatedEvent ); // Emitir um evento de atualização da fila
+      } catch ( error ) {
+        console.error( 'Track was added, but the queue update could not be published:', error );
+      }
 
       return { status: 'OK', data: response }; // Retornar a música criada e o status correspondente
     } catch ( error ) {
       // Se ocorrer um erro, rollback a transação, exiba no console e retorne uma mensagem de erro
       await transaction.rollback();
       console.error( error );
+      if ( error instanceof SpotifyPlayerError ) {
+        const playerUnavailable = error.statusCode === 404 || error.statusCode === undefined;
+        return {
+          status: playerUnavailable ? 'SERVICE_UNAVAILABLE' : 'BAD_GATEWAY',
+          data: {
+            code: playerUnavailable ? 'SPOTIFY_PLAYER_INACTIVE' : 'SPOTIFY_REQUEST_FAILED',
+            message: playerUnavailable
+              ? 'Spotify player is inactive or unavailable'
+              : 'Spotify request failed',
+          },
+        };
+      }
+
       if ( error instanceof Error ) {
         return { status: 'ERROR', data: { message: error.message } };
       } else {

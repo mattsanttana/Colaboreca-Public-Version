@@ -24,7 +24,8 @@ const CreateDJ: React.FC<CreateDJProps> = ( { token } ) => {
   const dispatch = useDispatch();
   const djActions = useDJ();
   const navigate = useNavigate();
-  const isDJNameValid = djName.length >= 3 && djName.length <= 16;
+  const normalizedDJName = djName.trim();
+  const isDJNameValid = normalizedDJName.length >= 3 && normalizedDJName.length <= 16;
 
   useEffect( () => {
     const fetchData = async () => {
@@ -48,7 +49,7 @@ const CreateDJ: React.FC<CreateDJProps> = ( { token } ) => {
     setIsSubmitting( true );
     try {
       const dj = await djActions.createDJ( {
-        djName,
+        djName: normalizedDJName,
         characterPath,
         trackId: Number( trackId ),
       } );
@@ -56,13 +57,33 @@ const CreateDJ: React.FC<CreateDJProps> = ( { token } ) => {
       if ( dj?.status === 201 ) {
         dispatch( saveToken( dj.data.token ) );
         navigate( `/track/${trackId}` );
+      } else if ( dj?.status === 409 ) {
+        setPopupMessageData( { message: 'Este vulgo já está em uso nesta pista. Escolha outro.', redirectTo: '', show: true } );
       } else if ( dj?.status === 400 ) {
-        setPopupMessageData( { message: 'Este vulgo já existe, por favor tente outro', redirectTo: '', show: true } );
+        const validationMessage = String( dj.data?.message ?? '' ).toLowerCase();
+        let message = 'Confira os dados informados e tente novamente.';
+
+        if ( validationMessage.includes( 'too short' ) ) {
+          message = 'O vulgo deve ter pelo menos 3 caracteres.';
+        } else if ( validationMessage.includes( 'too long' ) ) {
+          message = 'O vulgo deve ter no máximo 16 caracteres.';
+        } else if ( validationMessage.includes( 'missing parameters' ) ) {
+          message = 'Preencha o vulgo e escolha um avatar antes de continuar.';
+        }
+
+        setPopupMessageData( { message, redirectTo: '', show: true } );
       } else if ( dj?.status === 401 ) {
         setPopupMessageData( { message: 'Pista excluída, por favor entre em uma nova pista', redirectTo: '/', show: true } );
       } else {
         setPopupMessageData( { message: 'Algo deu errado, por favor tente novamente em alguns minutos', redirectTo: '/', show: true } );
       }
+    } catch ( error ) {
+      console.error( 'Failed to create DJ:', error );
+      setPopupMessageData( {
+        message: 'Não foi possível criar seu DJ agora. Verifique sua conexão e tente novamente.',
+        redirectTo: '',
+        show: true,
+      } );
     } finally {
       setIsSubmitting( false );
     }

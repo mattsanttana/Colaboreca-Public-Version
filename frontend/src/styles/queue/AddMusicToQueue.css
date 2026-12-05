@@ -21,7 +21,7 @@
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
   padding: 0;
-  background: rgba(17, 18, 39, 0.72);
+  background: rgba(17, 18, 39, 0.96);
 }
 
 .add-music-route {
@@ -75,28 +75,28 @@
 }
 
 .add-music-search {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: 2.5rem;
+}
+
+.add-music-search-sticky {
   position: sticky;
   z-index: 5;
   top: 0;
-  width: calc(100% - 2rem);
-  max-width: none;
-  height: 48px;
-  margin-inline: auto;
-  border: 1px solid #494c80;
-  border-radius: 8px;
-  background: rgba(9, 10, 24, 0.97) !important;
-  color: #fff4c2 !important;
-  text-align: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  padding: 0.75rem 1rem;
+  background: #111227;
 }
 
-.add-music-search::placeholder {
-  color: #b7b5cf;
-}
-
-.add-music-search:focus {
-  border-color: #ffda6a;
-  box-shadow: 0 0 0 2px rgba(255, 218, 106, 0.16), 0 6px 18px rgba(0, 0, 0, 0.32);
+.add-music-search-icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 1.75rem;
+  transform: translateY(-50%);
+  color: #494c80;
+  pointer-events: none;
 }
 
 .add-music-to-queue-container, #add-music-to-queue-container {
@@ -105,8 +105,4 @@
 
 .add-music-to-queue-add-music-page, #add-music-to-queue-add-music-page {
   position: relative;
-}
-
-.add-music-to-queue-my-3, #add-music-to-queue-my-3 {
-  background-color: #000000;
 }

@@ -24,10 +24,9 @@ export type CreateTrackFormProps = {
 };
 
 export type EditTrackNamePopupProps = {
+  onTrackNameChange: ( name: string ) => void;
   onHide: ( show: boolean ) => void;
-  setTrackName: ( name: string ) => void;
   show: boolean;
-  token: string;
   trackName: string;
 };
 
@@ -64,6 +63,7 @@ export type TrackProps = {
 };
 
 export type TrackSettingsPopupProps = {
+  allowDeleteTrack?: boolean;
   allowEditTrackName?: boolean;
   onHide: ( show: boolean ) => void;
   onSettingsChange?: ( settings: Settings ) => void;

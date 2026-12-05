@@ -490,3 +490,40 @@
 .djtable-music-inside-table, #djtable-music-inside-table {
   height: 100px;
 }
+
+@media (max-width: 480px) {
+  .squeres-container {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: none;
+    min-height: 142px;
+    align-items: start !important;
+    padding: 0 4px;
+  }
+
+  .dj-square,
+  .music-square {
+    width: 100% !important;
+    min-width: 0;
+    height: 60px;
+    margin: 0 !important;
+    padding: 8px;
+    font-size: 0.82rem;
+  }
+
+  .track-square {
+    top: 68px;
+    left: 15%;
+    width: 70%;
+    height: 58px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+
+  .dj-table-container {
+    top: 34px;
+  }
+}

@@ -2,9 +2,10 @@ import type { TrackSettingsPopupProps, NumberStepperProps } from '../../types/co
 import '../../styles/tracks/TrackSettingsPopup.css';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Button, Container, Form, Modal, Spinner } from 'react-bootstrap';
-import { FaCheck, FaMinus, FaMusic, FaPen, FaPlus, FaRedoAlt, FaVoteYea } from 'react-icons/fa';
+import { FaCheck, FaMinus, FaMusic, FaPen, FaPlus, FaRedoAlt, FaTrash, FaVoteYea } from 'react-icons/fa';
 import { Settings } from '../../types/tracks/Settings';
 import useTrack from '../../utils/tracks/useTrack';
+import { useNavigate } from 'react-router-dom';
 
 const EditTrackNamePopup = lazy( () => import( './EditTrackNamePopup' ) ); // Componente que não precisa ser carregado inicialmente
 
@@ -38,16 +39,28 @@ const NumberStepper: React.FC<NumberStepperProps> = ( { ariaLabel, max, min, onC
   </div>
 );
 
-const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowEditTrackName = true, onHide, onSettingsChange, queueSettings = defaultQueueSettings, setTrackName, show, token, trackName } ) => {
+const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowDeleteTrack = true, allowEditTrackName = true, onHide, onSettingsChange, queueSettings = defaultQueueSettings, setTrackName, show, token, trackName } ) => {
   const [ showEditTrackNamePopup, setShowEditTrackNamePopup ] = useState( false ); // Estado para controlar a exibição do modal de edição do nome da pista
+  const [ showDeleteConfirmation, setShowDeleteConfirmation ] = useState( false );
+  const [ deleteError, setDeleteError ] = useState( '' );
+  const [ isDeleting, setIsDeleting ] = useState( false );
   const [ localQueueSettings, setLocalQueueSettings ] = useState<Settings>( queueSettings );
+  const [ localTrackName, setLocalTrackName ] = useState( trackName );
+  const [ showDiscardConfirmation, setShowDiscardConfirmation ] = useState( false );
   const trackActions = useTrack();
+  const navigate = useNavigate();
 
   const canEditTrackName = allowEditTrackName && !!setTrackName;
 
   useEffect( () => {
     setLocalQueueSettings( queueSettings );
-  }, [ queueSettings, show ] );
+    setLocalTrackName( trackName );
+  }, [ queueSettings, show, trackName ] );
+
+  const hasUnsavedChanges = localTrackName !== trackName
+    || localQueueSettings.maxSongsPerDJ !== queueSettings.maxSongsPerDJ
+    || localQueueSettings.queueOpen !== queueSettings.queueOpen
+    || localQueueSettings.veryBadVotesToSkip !== queueSettings.veryBadVotesToSkip;
 
   const updateNumberSetting = ( setting: 'maxSongsPerDJ' | 'veryBadVotesToSkip', numericValue: number ) => {
     const limits = setting === 'maxSongsPerDJ'
@@ -74,6 +87,23 @@ const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowEditTrack
     setLocalQueueSettings( defaultQueueSettings );
   };
 
+  const requestClose = () => {
+    if ( hasUnsavedChanges ) {
+      setShowDiscardConfirmation( true );
+      return;
+    }
+
+    onHide( false );
+  };
+
+  const discardChanges = () => {
+    setLocalQueueSettings( queueSettings );
+    setLocalTrackName( trackName );
+    setShowEditTrackNamePopup( false );
+    setShowDiscardConfirmation( false );
+    onHide( false );
+  };
+
   const handleSaveSettings = async () => {
     if ( !allowEditTrackName ) {
       onSettingsChange?.( localQueueSettings );
@@ -87,25 +117,71 @@ const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowEditTrack
     }, token );
 
     if ( response?.status === 200 ) {
+      setTrackName?.( localTrackName );
       onSettingsChange?.( localQueueSettings );
       onHide( false );
     }
   };
 
+  const openDeleteConfirmation = () => {
+    setDeleteError( '' );
+    setShowDeleteConfirmation( true );
+  };
+
+  const closeDeleteConfirmation = () => {
+    if ( isDeleting ) return;
+    setDeleteError( '' );
+    setShowDeleteConfirmation( false );
+  };
+
+  const handleDeleteTrack = async () => {
+    if ( isDeleting ) return;
+
+    if ( !token.trim() ) {
+      setDeleteError( 'Não foi possível validar sua sessão. Entre novamente para excluir a pista.' );
+      return;
+    }
+
+    setIsDeleting( true );
+    setDeleteError( '' );
+
+    try {
+      const response = await trackActions.deleteTrack( token );
+
+      if ( response?.status === 200 ) {
+        setShowDeleteConfirmation( false );
+        onHide( false );
+        navigate( '/' );
+        return;
+      }
+
+      setDeleteError( response?.status === 401
+        ? 'Você não tem permissão para excluir esta pista.'
+        : response?.status === 404
+          ? 'Esta pista não foi encontrada.'
+          : 'Não foi possível excluir a pista. Tente novamente.' );
+    } catch {
+      setDeleteError( 'Não foi possível excluir a pista. Verifique sua conexão e tente novamente.' );
+    } finally {
+      setIsDeleting( false );
+    }
+  };
+
   return (
     <Modal
+      centered
       className='custom-modal' // classe customizada para o modal
-      onHide={ () => onHide( false ) } // Função para fechar o modal
+      dialogClassName='track-settings-popup-dialog'
+      onHide={ requestClose } // Só fecha diretamente quando não houver alterações pendentes
       show={ show } // Estado para controlar a exibição do modal
     >
       { canEditTrackName && (
         <Suspense fallback={ <Spinner/> }>
           <EditTrackNamePopup
             onHide={ setShowEditTrackNamePopup } // Função para definir o estado do popup
-            setTrackName={ setTrackName } // Função para definir o nome da pista
+            onTrackNameChange={ setLocalTrackName } // Atualiza apenas o rascunho do nome
             show={ showEditTrackNamePopup } // Estado para controlar a exibição do modal de edição do nome da pista
-            token={ token } // Token do DJ
-            trackName={ trackName } // Nome da pista
+            trackName={ localTrackName } // Nome atual do rascunho
           />
         </Suspense>
       ) }
@@ -123,14 +199,14 @@ const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowEditTrack
               <Form.Group className='mb-3' controlId='formTrackName'>
                 <div className='position-relative'>
                   <Form.Control
-                    className='text-center pe-5'
+                    className='text-center pe-5 track-settings-popup-track-name'
                     readOnly
                     type='text'
-                    value={ trackName }
+                    value={ localTrackName }
                   />
                   <Button
                     aria-label='Editar nome da pista'
-                    className='position-absolute top-0 end-0 h-100 rounded-start-0'
+                    className='position-absolute top-0 end-0 h-100 rounded-start-0 track-settings-popup-edit-button'
                     onClick={ () => setShowEditTrackNamePopup( true ) }
                     variant='outline-secondary'
                   >
@@ -200,6 +276,28 @@ const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowEditTrack
               </div>
             </section>
 
+            { allowDeleteTrack && (
+            <section className='mb-4 text-start track-settings-popup-danger-section'>
+              <div className='d-flex align-items-center gap-2 mb-2'>
+                <FaTrash aria-hidden='true' className='text-warning' />
+                <h6 className='mb-0 text-uppercase'>Excluir pista</h6>
+              </div>
+              <div className='rounded p-3 track-settings-popup-p-3'>
+                <p className='mb-3 track-settings-popup-danger-description'>
+                  Exclua esta pista e remova permanentemente todos os DJs, músicas, mensagens e votos.
+                </p>
+                <Button
+                  aria-label='Excluir pista'
+                  className='danger-button'
+                  onClick={ openDeleteConfirmation }
+                >
+                  <FaTrash className='me-2' />
+                  Excluir pista
+                </Button>
+              </div>
+            </section>
+            ) }
+
           </Form>
         </Container>
       </Modal.Body>
@@ -213,14 +311,62 @@ const TrackSettingsPopup: React.FC<TrackSettingsPopupProps> = ( { allowEditTrack
         >
           <FaRedoAlt />
         </Button>
-        <Button onClick={ () => onHide( false ) } variant='outline-light'>
+        <Button onClick={ requestClose } variant='outline-light'>
           Cancelar
         </Button>
-        <Button onClick={ handleSaveSettings } variant='warning'>
+        <Button disabled={ !hasUnsavedChanges } onClick={ handleSaveSettings } variant='warning'>
           <FaCheck className='me-2' />
           Salvar configurações
         </Button>
       </Modal.Footer>
+
+      { allowDeleteTrack && (
+      <Modal
+        className='custom-modal track-delete-confirmation-modal'
+        onHide={ closeDeleteConfirmation }
+        show={ showDeleteConfirmation }
+      >
+        <Modal.Header className='custom-modal-header' closeButton>
+          <Modal.Title>Excluir pista</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p>
+            Tem certeza que deseja excluir a pista <strong>{ trackName }</strong>?
+            Todos os DJs, músicas, mensagens e votos serão removidos permanentemente.
+          </p>
+          { deleteError && <div className='text-danger' role='alert'>{ deleteError }</div> }
+        </Modal.Body>
+        <Modal.Footer>
+          <Button className='secondary-button' disabled={ isDeleting } onClick={ closeDeleteConfirmation }>
+            Cancelar
+          </Button>
+          <Button className='danger-button' disabled={ isDeleting } onClick={ handleDeleteTrack }>
+            { isDeleting ? 'Excluindo...' : 'Excluir permanentemente' }
+          </Button>
+        </Modal.Footer>
+      </Modal>
+      ) }
+
+      <Modal
+        className='custom-modal track-discard-confirmation-modal'
+        onHide={ () => setShowDiscardConfirmation( false ) }
+        show={ showDiscardConfirmation }
+      >
+        <Modal.Header className='custom-modal-header' closeButton>
+          <Modal.Title>Descartar alterações</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Você tem alterações não salvas. Tem certeza que deseja descartá-las?
+        </Modal.Body>
+        <Modal.Footer>
+          <Button className='secondary-button' onClick={ () => setShowDiscardConfirmation( false ) }>
+            Continuar editando
+          </Button>
+          <Button className='danger-button' onClick={ discardChanges }>
+            Descartar alterações
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </Modal>
   );
 };

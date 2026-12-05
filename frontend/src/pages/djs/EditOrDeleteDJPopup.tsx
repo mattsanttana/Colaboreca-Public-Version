@@ -5,10 +5,10 @@ import { Button, Container, Form, Image, Modal } from 'react-bootstrap';
 import useDJ from '../../utils/djs/useDJ';
 
 // Props para o componente EditOrDeleteDJPopup
-// Componente de popup para editar ou excluir DJ
+// Componente de popup para editar DJ
 const EditOrDeleteDJPopup: React.FC<EditOrDeleteDJPopupProps> = ( {
   dj, token, editedCharacterPath, setEditedCharacterPath, setPopupMessageData,
-  setShowCharacterPopup, setShow, setShowDeleteConfirmation, show,
+  setShowCharacterPopup, setShow, show,
 } ) => {
   const [ editedName, setEditedName ] = useState<string>( '' ); // Novo nome do DJ
   const [ isButtonDisabled, setIsButtonDisabled ] = useState( false ); // Estado do botão de salvar
@@ -99,7 +99,7 @@ const EditOrDeleteDJPopup: React.FC<EditOrDeleteDJPopupProps> = ( {
         closeButton // Botão de fechar o modal
         // Estilo para remover a borda inferior
       >
-        <Modal.Title>Editar/Excluir DJ</Modal.Title>
+        <Modal.Title>Editar DJ</Modal.Title>
       </Modal.Header>
       { /* Corpo do modal com formulário para editar ou excluir DJ */ }
       <Modal.Body
@@ -154,7 +154,7 @@ const EditOrDeleteDJPopup: React.FC<EditOrDeleteDJPopupProps> = ( {
               value={ editedName } // Valor do campo de entrada
             />
           </Form.Group>
-          { /* Botões para salvar alterações e excluir DJ */ }
+          { /* Botão para salvar alterações */ }
           <Button
             className='primary-button'
             disabled={ isButtonDisabled } // Desabilita o botão se isButtonDisabled for true
@@ -163,13 +163,6 @@ const EditOrDeleteDJPopup: React.FC<EditOrDeleteDJPopupProps> = ( {
             variant='primary' // Variante do botão como primária
           >
             Salvar
-          </Button>
-          <Button
-            className='danger-button ms-2' // Estilo de ação destrutiva com espaçamento
-            onClick={ () => setShowDeleteConfirmation( true ) } // Função chamada ao clicar no botão
-            variant='danger' // Variante do botão como perigosa (vermelha)
-          >
-            Excluir DJ
           </Button>
         </Form>
       </Modal.Body>

@@ -56,6 +56,7 @@ const Ranking: React.FC<RankingProps> = ( { token } ) => {
           previousRanking={ previousRanking } // Envia o ranking anterior como prop
           show={ showRankingChangePopup } // Envia o estado do popup como prop
           trackName={ trackName } // Nome da pista
+          trackToken={ token }
         />
         { /* Popup de votação */ }
         <VotePopup

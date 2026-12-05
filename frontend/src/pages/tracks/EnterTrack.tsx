@@ -174,7 +174,7 @@ const EnterTrack: React.FC<EnterTrackProps> = ( { onHide, show = true, token } )
                         value={ trackId }
                       />
                       <OverlayTrigger
-                        overlay={ <Tooltip>Entrar na pista</Tooltip> }
+                        overlay={ <Tooltip className='custom-modal'>Entrar na pista</Tooltip> }
                         placement='top'
                       >
                         <span className='d-block'>

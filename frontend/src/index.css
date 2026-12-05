@@ -209,6 +209,43 @@ input[type=number]::-webkit-inner-spin-button {
   /* evita que filhos transbordem */
 }
 
+/* tooltip padrão do aplicativo */
+.tooltip {
+  --bs-tooltip-bg: #494c80;
+  --bs-tooltip-color: #fff4c2;
+  --bs-tooltip-opacity: 1;
+}
+
+.tooltip .tooltip-inner {
+  max-width: 360px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #aaaac0;
+  border-radius: 8px;
+  background: #494c80;
+  color: #fff4c2;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-line;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+  border-bottom-color: #494c80;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+  border-top-color: #494c80;
+}
+
+.tooltip.bs-tooltip-start .tooltip-arrow::before {
+  border-left-color: #494c80;
+}
+
+.tooltip.bs-tooltip-end .tooltip-arrow::before {
+  border-right-color: #494c80;
+}
+
 .custom-input {
   height: 42px;
   background-color: #212529;
@@ -289,22 +326,29 @@ input[type=number]::-webkit-inner-spin-button {
 }
 
 .secondary-button {
-  background: transparent;
-  color: #C9D4E0;
-  border: 1px solid rgba(73, 76, 128, 0.8);
+  background: linear-gradient(135deg, #59404e, #40303e);
+  color: #fff4f2;
+  border: 1px solid rgba(219, 154, 174, 0.55);
   padding: 10px 24px;
   font-weight: 500;
   font-size: 14px;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(64, 35, 51, 0.4);
 }
 
 .secondary-button:hover {
-  background: rgba(73, 76, 128, 0.15);
-  color: #F5F7FA;
-  border-color: rgba(255, 209, 102, 0.6);
+  background: linear-gradient(135deg, #70495c, #52384b);
+  color: #fff4f2;
+  border-color: #e6a9bc;
   transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(64, 35, 51, 0.55);
+}
+
+.secondary-button:focus-visible {
+  outline: 2px solid #e6a9bc;
+  outline-offset: 3px;
 }
 
 .custom-modal-header {
@@ -444,6 +488,38 @@ animated.div {
   mask-composite: exclude;
   pointer-events: none;
   /* não atrapalha clique */
+}
+
+/* Campos de texto seguem a mesma cor roxa em repouso e durante o foco. */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='tel'],
+input[type='url'],
+input[type='number'],
+textarea,
+[contenteditable='true'] {
+  background-color: #1f2340 !important;
+  color: #fff;
+}
+
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='search']:focus,
+input[type='tel']:focus,
+input[type='url']:focus,
+input[type='number']:focus,
+textarea:focus,
+[contenteditable='true']:focus {
+  background-color: #1f2340 !important;
+  color: #fff;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaaac0;
 }
 
 /* animação de entrada (aplicada quando a classe .enter é adicionada) */

@@ -3,6 +3,7 @@ import '../../styles/tracks/CreateTrackForm.css';
 import { Button, Container, Form, Image, ProgressBar, Spinner } from 'react-bootstrap';
 import { horizontalLogo } from '../../assets/images/characterPath';
 import DJCreationFields from '../djs/DJCreationFields';
+import { FaCog } from 'react-icons/fa';
 
 const CreateTrackForm: React.FC<CreateTrackFormProps> = ( {
   buttonDisabled,
@@ -50,6 +51,20 @@ const CreateTrackForm: React.FC<CreateTrackFormProps> = ( {
       onDJNameChange={ onDJNameChange }
       onKeyDown={ onKeyDown }
       trackName={ trackName }
+      trackSettingsButton={
+        <Button
+          aria-label='Abrir configurações da pista'
+          className='djcreation-fields-settings-button'
+          onClick={ event => {
+            event.stopPropagation();
+            onOpenTrackSettings();
+          } }
+          title='Configurações da pista'
+          variant='link'
+        >
+          <FaCog aria-hidden='true' size={ 20 } />
+        </Button>
+      }
     />
     <Form className='create-track-form'>
       <Form.Group className='mb-2'>
@@ -89,24 +104,6 @@ const CreateTrackForm: React.FC<CreateTrackFormProps> = ( {
           ) }
         </div>
       </Form.Group>
-      <div className='create-track-wrapper-3'>
-        <Button
-          className='primary-button'
-          onClick={ onOpenTrackSettings }
-          variant='outline-light'
-          style={ {
-            height: '42px',
-            width: '100%',
-            fontWeight: 'bold',
-            border: '1px solid rgba(168, 218, 220, 0.35)',
-            background: 'rgba(15, 23, 42, 0.7)',
-            color: '#dffcff',
-            boxShadow: '0 0 18px rgba(76, 201, 240, 0.08)',
-          } }
-        >
-          ⚙️ Configurações da pista
-        </Button>
-      </div>
       <div className='create-track-wrapper-4'>
         <Button
           className='primary-button create-track-primary-button'

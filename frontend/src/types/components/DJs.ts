@@ -26,6 +26,7 @@ export type DJCreationFieldsProps = {
   onCharacterChange: ( characterPath: string ) => void;
   onDJNameChange: ( event: React.ChangeEvent<HTMLInputElement> ) => void;
   onKeyDown: ( event: React.KeyboardEvent<HTMLInputElement> ) => void;
+  trackSettingsButton?: React.ReactNode;
   trackName?: string;
 };
 
@@ -71,7 +72,6 @@ export type EditOrDeleteDJPopupProps = {
   setShow: ( show: boolean ) => void;
   setPopupMessageData: ( data: PopupMessageData ) => void;
   setShowCharacterPopup: ( show: boolean ) => void;
-  setShowDeleteConfirmation: ( show: boolean ) => void;
   show: boolean;
 };
 

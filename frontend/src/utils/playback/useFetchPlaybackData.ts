@@ -22,6 +22,7 @@ const useFetchPlaybackData = () => {
   const [ queue, setQueue ] = useState<Music[]>( [] );
   const [ isLoading, setIsLoading ] = useState( true );
   const lastVoteMusicId = useRef<number | null>( null );
+  const lastDJPlayingNow = useRef<DJPlayingNow | null>( null );
 
   const cardVisible = Boolean( djPlayingNow?.addedBy && !djPlayingNow.addedByApp );
 
@@ -46,8 +47,25 @@ const useFetchPlaybackData = () => {
     };
 
     const handlePlaybackUpdated = ( data: PlaybackUpdatedSocketEvent ) => {
+      const previousDJ = lastDJPlayingNow.current;
+      const sameDJ = Boolean(
+        previousDJ && data.djPlayingNow && previousDJ.djId === data.djPlayingNow.djId,
+      );
+      const nextDJPlayingNow = sameDJ && previousDJ && data.djPlayingNow
+        ? {
+          ...data.djPlayingNow,
+          // Durante a troca o backend pode enviar o mesmo DJ sem os dados
+          // visuais por um instante. Preserve o avatar e o nome nesse caso.
+          addedBy: previousDJ.addedBy || data.djPlayingNow.addedBy,
+          characterPath: previousDJ.characterPath || data.djPlayingNow.characterPath,
+        }
+        : data.djPlayingNow;
+
       setPlayingNow( data.playingNow );
-      setDJPlayingNow( data.djPlayingNow );
+      setDJPlayingNow( nextDJPlayingNow );
+      if ( nextDJPlayingNow ) {
+        lastDJPlayingNow.current = nextDJPlayingNow;
+      }
       setQueue( data.spotifyQueue ?? [] );
       setVotes( data.voteValues?.length ? { voteValues: data.voteValues } : undefined );
       setIsLoading( false );

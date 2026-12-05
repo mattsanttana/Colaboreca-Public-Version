@@ -1,11 +1,12 @@
 import type { RankingTableProps } from '../../types/components/Ranking';
 import '../../styles/ranking/RankingTable.css';
-import { lazy, Suspense } from 'react';
-import { Button, Container, FormControl, Image, Spinner } from 'react-bootstrap';
-import { FaArrowUp, FaArrowDown, FaTimes, FaStar, FaSearch, FaUserSlash } from 'react-icons/fa';
+import { lazy, Suspense, useState } from 'react';
+import { Container, FormControl, Image, Spinner } from 'react-bootstrap';
+import { FaArrowUp, FaArrowDown, FaTimes, FaStar, FaSearch } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 import useRankingTable from '../../utils/ranking/useRankingTable';
+import RankingDJOptionsMenu from './RankingDJOptionsMenu';
 
 // Componentes que não precisam ser carregados inicialmente
 const ExpelDJConfirmationPopup = lazy( () => import( '../djs/ExpelDJConfirmationPopup' ) );
@@ -14,16 +15,17 @@ const ExpelDJConfirmationPopup = lazy( () => import( '../djs/ExpelDJConfirmation
 // Componente responsável por exibir a tabela de ranking dos DJs
 const RankingTable: React.FC<RankingTableProps> = ( { currentRanking, dj, ownerDJId, previousRanking, trackToken } ) => {
   const navigate = useNavigate(); // Hook para navegação entre rotas
+  const [ openOptionsDJId, setOpenOptionsDJId ] = useState<number | null>( null );
 
   // Hook personalizado para gerenciar o estado e lógica da tabela de ranking
   const {
     setShowConfirmModal, showConfirmModal, trackId, search, setSearch, tableRef, tableHeight, rowRefs,
-    filteredRanking, points, pointDirection, updatedDJId, springs, confirmExpelDJ, handleExpelDJ, formatScore,
+    filteredRanking, points, pointDirection, updatedDJId, springs, confirmExpelDJ, handleExpelDJ, handleSetModerator, handleTimeoutDJ, formatScore,
   } = useRankingTable( currentRanking, dj, previousRanking, trackToken );
 
 
   return (
-    <Container className='table-responsive ranking-table-wrapper'>
+    <Container className='ranking-table-wrapper'>
       { /* Carregaento preguiçoso para componentes menos importantes */ }
       <Suspense fallback={ <Spinner /> }>
         { /* Modal de confirmação para expulsar DJ */ }
@@ -35,8 +37,8 @@ const RankingTable: React.FC<RankingTableProps> = ( { currentRanking, dj, ownerD
       </Suspense>
 
       { /* Barra de busca */ }
-      <Container className='d-flex justify-content-end'>
-        <div className='search-group my-3 ranking-search-group'>
+      <Container className='d-flex justify-content-end ranking-table-search-bar'>
+        <div className='search-group ranking-search-group'>
           <FaSearch className='search-icon' /> { /* Ícone de busca */ }
           { /* Verifica se há texto na busca para mostrar o ícone de limpar */ }
           { search ? (
@@ -81,13 +83,9 @@ const RankingTable: React.FC<RankingTableProps> = ( { currentRanking, dj, ownerD
               top: 0,
               left: 0,
               width: '100%',
-              zIndex: 1,
+              zIndex: openOptionsDJId === rankingDJ.id ? 20 : 1,
               transform: springs[index].y.to( y => `translateY(${y}px)` ),
-              transition: 'background-color 0.3s ease',
-              cursor: 'pointer',
             } }
-            // Navega para o perfil do DJ ao clicar na linha
-            onClick={ () => navigate( `/track/profile/${ trackId }/${ rankingDJ.id }` ) }
           >
             { /* Posição */ }
             <Container className='flex-shrink-0 ranking-table-container'>
@@ -122,27 +120,34 @@ const RankingTable: React.FC<RankingTableProps> = ( { currentRanking, dj, ownerD
             <div className='d-flex align-items-center flex-grow-1'>
               { /* Avatar */ }
               <div className='flex-shrink-0 mx-2'>
-                <Image
-                  alt={ `Personagem do DJ ${ rankingDJ.djName }` }
-                  src={ rankingDJ.characterPath }
-                  className='img-thumbnail ranking-table-image'
-                  style={ { border:
-                      rankingDJ.ranking === 1
-                        ? '2px solid #FFD700'
-                        : rankingDJ.ranking === 2
-                          ? '2px solid #C0C0C0'
-                          : rankingDJ.ranking === 3
-                            ? '2px solid #CD7F32'
-                            : '1px solid #444',
-                  boxShadow:
-                      rankingDJ.ranking === 1
-                        ? '0 0 10px #FFD700'
-                        : rankingDJ.ranking === 2
-                          ? '0 0 10px #C0C0C0'
-                          : rankingDJ.ranking === 3
-                            ? '0 0 10px #CD7F32'
-                            : 'none' } }
-                />
+                <button
+                  type='button'
+                  className='ranking-table-avatar-button'
+                  aria-label={ `Ver perfil de ${ rankingDJ.djName }` }
+                  onClick={ () => navigate( `/track/profile/${ trackId }/${ rankingDJ.id }` ) }
+                >
+                  <Image
+                    alt={ `Personagem do DJ ${ rankingDJ.djName }` }
+                    src={ rankingDJ.characterPath }
+                    className='img-thumbnail ranking-table-image'
+                    style={ { border:
+                        rankingDJ.ranking === 1
+                          ? '2px solid #FFD700'
+                          : rankingDJ.ranking === 2
+                            ? '2px solid #C0C0C0'
+                            : rankingDJ.ranking === 3
+                              ? '2px solid #CD7F32'
+                              : '1px solid #444',
+                    boxShadow:
+                        rankingDJ.ranking === 1
+                          ? '0 0 10px #FFD700'
+                          : rankingDJ.ranking === 2
+                            ? '0 0 10px #C0C0C0'
+                            : rankingDJ.ranking === 3
+                              ? '0 0 10px #CD7F32'
+                              : 'none' } }
+                  />
+                </button>
               </div>
 
               { /* Nome */ }
@@ -166,22 +171,26 @@ const RankingTable: React.FC<RankingTableProps> = ( { currentRanking, dj, ownerD
               </span>
             </div>
 
-            { /* Botão de expulsão */ }
-            { dj?.id === ownerDJId && dj.id !== rankingDJ.id && (
-              <div className='flex-shrink-0 ms-3'>
-                <Button
-                  variant='danger'
-                  size='sm'
-                  title='Expulsar DJ'
-                  onClick={ ( event ) => {
-                    event.stopPropagation();
-                    handleExpelDJ( dj );
-                  } }
-                >
-                  <FaUserSlash /> { /* Ícone de expulsão */ }
-                </Button>
-              </div>
-            ) }
+            <RankingDJOptionsMenu
+              actorId={ dj?.id }
+              actorIsModerator={ Boolean( dj?.isModerator ) }
+              onExpel={ handleExpelDJ }
+              onSetModerator={ handleSetModerator }
+              onOpenChange={ isOpen => {
+                setOpenOptionsDJId( currentId =>
+                  isOpen
+                    ? rankingDJ.id
+                    : currentId === rankingDJ.id
+                      ? null
+                      : currentId,
+                );
+              } }
+              onViewProfile={ djId => navigate( `/track/profile/${ trackId }/${ djId }` ) }
+              onStartChat={ djId => navigate( `/track/chat/${ trackId }/${ djId }` ) }
+              onTimeout={ handleTimeoutDJ }
+              ownerDJId={ ownerDJId }
+              targetDJ={ rankingDJ }
+            />
           </animated.div>
         ) ) }
       </Container>

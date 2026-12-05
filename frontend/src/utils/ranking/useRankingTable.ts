@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { useMeasure, usePrevious } from 'react-use';
 import { DJ } from '../../types/djs/DJ';
 import useTrack from '../tracks/useTrack';
+import useMessage from '../chat/useMessage';
 
 const useRankingTable = ( currentRanking: DJ[], dj: DJ | undefined, previousRanking: DJ[], trackToken?: string | undefined ) => {
   const { trackId } = useParams();
@@ -20,6 +21,7 @@ const useRankingTable = ( currentRanking: DJ[], dj: DJ | undefined, previousRank
   const prevRanking = usePrevious( displayedRanking ) || displayedRanking;
   const rowRefs = useRef<( HTMLDivElement | null )[]>( [] ); // Mudei para div
   const trackActions = useTrack();
+  const messageActions = useMessage();
 
   // Efeito FLIP só para animar posições
   useEffect( () => {
@@ -173,6 +175,28 @@ const useRankingTable = ( currentRanking: DJ[], dj: DJ | undefined, previousRank
     setShowConfirmModal( true );
   };
 
+  const handleTimeoutDJ = async ( djId: number, type: 'chat' | 'queue', durationMs: number ) => {
+    if ( !trackToken ) {return false;}
+
+    const response = await messageActions.timeoutDJ( djId, type, durationMs, trackToken );
+    if ( response?.status !== 200 ) {
+      console.error( 'Could not apply DJ timeout:', response?.data );
+      return false;
+    }
+    return true;
+  };
+
+  const handleSetModerator = async ( djId: number, enabled: boolean ) => {
+    if ( !trackToken ) {return false;}
+
+    const response = await messageActions.setModerator( djId, enabled, trackToken );
+    if ( response?.status !== 200 ) {
+      console.error( 'Could not update DJ moderator role:', response?.data );
+      return false;
+    }
+    return true;
+  };
+
   const formatScore = ( score: number ) => {
     return score.toLocaleString( 'pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 } );
   };
@@ -195,6 +219,8 @@ const useRankingTable = ( currentRanking: DJ[], dj: DJ | undefined, previousRank
     trackId,
     confirmExpelDJ,
     handleExpelDJ,
+    handleTimeoutDJ,
+    handleSetModerator,
     formatScore,
   };
 };

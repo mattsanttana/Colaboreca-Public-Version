@@ -67,11 +67,40 @@
 }
 
 @media (max-width: 480px) {
-.vote-items {
-    gap: 8px;
-    padding: 0 8px;
+  .vote-footer {
+    box-sizing: border-box;
+    gap: 4px;
+    padding: 0 4px;
   }
-.vote-unavailable {
+
+  .vote-items {
+    box-sizing: border-box;
+    gap: 2px;
+    padding: 0;
+  }
+
+  .vote-item {
+    min-width: 0;
+    flex: 1 1 0;
+    gap: 2px;
+  }
+
+  .vote-icon {
+    font-size: 20px;
+  }
+
+  .vote-count {
+    font-size: 14px;
+  }
+
+  .vote-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+    line-height: 1.1;
+  }
+
+  .vote-unavailable {
     padding: 10px 8px;
     font-size: 0.85rem;
   }

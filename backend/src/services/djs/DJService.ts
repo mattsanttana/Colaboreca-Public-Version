@@ -27,6 +27,7 @@ export default class DJService {
     const { djName, trackId, characterPath } = data; // Receber os dados do DJ
     const io = getSocket(); // Obtenha a instância do Socket.IO
     const transaction = await this.sequelize.transaction(); // Iniciar uma transação para garantir a atomicidade da operação
+    let transactionCommitted = false;
 
     try {
       const track = await this.trackModel.findOne( { id: trackId }, { transaction } ); // Verificar se a pista existe
@@ -53,6 +54,7 @@ export default class DJService {
       }
 
       await transaction.commit(); // Se tudo ocorrer bem, faça o commit da transação
+      transactionCommitted = true;
 
       const token = JWT.sign( { id: dj.id, trackId } ); // Gerar um token com o ID do DJ e o ID da pista
 
@@ -65,6 +67,13 @@ export default class DJService {
     } catch ( error ) {
       // Se ocorrer um erro, exiba no console e retorne uma mensagem de erro
       console.error( error );
+      if ( !transactionCommitted ) {
+        await transaction.rollback();
+      }
+
+      if ( error instanceof UniqueConstraintError ) {
+        return { status: 'CONFLICT', data: { message: 'DJ already exists' } };
+      }
       if ( error instanceof Error ) {
         return { status: 'ERROR', data: { message: error.message } };
       } else {

@@ -9,6 +9,8 @@ export default function mapStatusHTTP( status: string ): number {
     case 'FORBIDDEN': return 403;
     case 'NOT_FOUND': return 404;
     case 'CONFLICT': return 409;
+    case 'BAD_GATEWAY': return 502;
+    case 'SERVICE_UNAVAILABLE': return 503;
     case 'UNPROCESSABLE_ENTITY': return 422;
     default: return 500;
   }

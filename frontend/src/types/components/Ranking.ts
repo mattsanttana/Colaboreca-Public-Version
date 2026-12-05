@@ -20,6 +20,7 @@ export type RankingChangePopupProps = {
   previousRanking: DJ[];
   show: boolean;
   trackName: string;
+  trackToken: string;
 };
 
 export type RankingTableProps = {

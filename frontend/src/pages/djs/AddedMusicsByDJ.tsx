@@ -68,27 +68,25 @@ const AddedMusicsByDJ: React.FC<AddedMusicsByDJProps> = ( { addedMusics } ) => {
   // Renderiza o componente DJProfile
   return (
     <Card className='gradient-border dj-added-musics'>
-      { /* Formulário para filtrar as músicas adicionadas pelo DJ */ }
-      <Container
-        // Estilo do container para o filtro de músicas
-        className='dj-music-filter-container'
-      >
-        <Form.Select
-          className='text-light dj-music-filter' // Classe para aplicar cor ao texto
-          onChange={ e => setAddedMusicsFilter( e.target.value as 'all' | 'played' | 'not played' ) } // Função para atualizar o filtro quando o valor mudar
-          value={ addedMusicsFilter } // Valor selecionado do filtro
-        >
-          <option value='all'>Todas</option> { /* Opção para renderizar todas as músicas adicionadas pelo DJ */ }
-          <option value='played'>Tocadas</option> { /* Opção para renderizar apenas as músicas tocadas */ }
-          <option value='not played'>Não tocadas</option> { /* Opção para renderizar apenas as músicas não tocadas */ }
-        </Form.Select>
-      </Container>
+      <div className='dj-music-header'>
+        <Card.Title className='dj-added-musics-title'>Músicas adicionadas:</Card.Title>
+        { /* Formulário para filtrar as músicas adicionadas pelo DJ */ }
+        <Container className='dj-music-filter-container'>
+          <Form.Select
+            className='text-light dj-music-filter' // Classe para aplicar cor ao texto
+            onChange={ e => setAddedMusicsFilter( e.target.value as 'all' | 'played' | 'not played' ) } // Função para atualizar o filtro quando o valor mudar
+            value={ addedMusicsFilter } // Valor selecionado do filtro
+          >
+            <option value='all'>Todas</option> { /* Opção para renderizar todas as músicas adicionadas pelo DJ */ }
+            <option value='played'>Tocadas</option> { /* Opção para renderizar apenas as músicas tocadas */ }
+            <option value='not played'>Não tocadas</option> { /* Opção para renderizar apenas as músicas não tocadas */ }
+          </Form.Select>
+        </Container>
+      </div>
       { /* Renderiza o card com as músicas adicionadas pelo DJ */ }
       <Card.Body className='dj-added-musics-body'>
-        { /* Título do card */ }
-        <Card.Title className='dj-added-musics-title'>Músicas adicionadas:</Card.Title>
         { musicsToShow.length > 0 ? (
-          <Container className='p-0'>
+          <div className='dj-added-musics-list'>
             <AnimatePresence mode='popLayout'>
               { musicsToShow.map( ( music, index ) => {
                 const voteData = [
@@ -224,7 +222,7 @@ const AddedMusicsByDJ: React.FC<AddedMusicsByDJProps> = ( { addedMusics } ) => {
                 );
               } ) }
             </AnimatePresence>
-          </Container>
+          </div>
         ) : (
           <Container>
             <h4 className='text-light dj-music-empty'>

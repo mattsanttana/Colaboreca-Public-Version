@@ -2,6 +2,7 @@ import type { AddMusicToQueueProps } from '../../types/components/Queue';
 import '../../styles/queue/AddMusicToQueue.css';
 import { lazy, Suspense, useState } from 'react';
 import { Card, Col, Container, Form, Image, Row, Spinner } from 'react-bootstrap';
+import { FaSearch } from 'react-icons/fa';
 import { connect } from 'react-redux';
 import Header from '../shared/Header';
 import Menu from '../shared/Menu';
@@ -80,6 +81,7 @@ const AddMusicToQueue: React.FC<AddMusicToQueueProps> = ( { token } ) => {
           previousRanking={ previousRanking } // Envia o ranking anterior como prop
           show={ showRankingChangePopup } // Envia o estado do popup como prop
           trackName={ trackName } // Nome da pista'
+          trackToken={ token }
         />
         { /* Popup de votação */ }
         <VotePopup
@@ -145,21 +147,16 @@ const AddMusicToQueue: React.FC<AddMusicToQueueProps> = ( { token } ) => {
                   className='add-music-panel-body'
                 >
                   { /* Campo de pesquisa para buscar músicas */ }
-                  <Form.Control
-                    className='my-3 custom-input add-music-search add-music-to-queue-my-3' // Classe para o campo de pesquisa
-                    placeholder='Que música você quer adicionar à fila?' // Placeholder do campo de pesquisa
-                    onChange={ handleChange } // Função chamada ao alterar o valor do campo de pesquisa
-                    // Estilo para o campo de pesquisa
-                    style={ {
-                      color: 'white',
-                      position: 'sticky',
-                      textAlign: 'center',
-                      top: '0px',
-                      zIndex: 1000,
-                    } }
-                    type='text'
-                    value={ search }
-                  />
+                  <div className='add-music-search-sticky'>
+                    <FaSearch aria-hidden='true' className='add-music-search-icon' />
+                    <Form.Control
+                      className='custom-input add-music-search' // Classe para o campo de pesquisa
+                      placeholder='Que música você quer adicionar à fila?' // Placeholder do campo de pesquisa
+                      onChange={ handleChange } // Função chamada ao alterar o valor do campo de pesquisa
+                      type='text'
+                      value={ search }
+                    />
+                  </div>
                   <TrackGrid
                     handleClick={ handleClick }
                     isDebouncing={ isDebouncing }

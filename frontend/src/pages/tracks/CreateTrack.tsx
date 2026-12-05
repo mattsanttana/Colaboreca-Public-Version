@@ -131,6 +131,7 @@ const CreateTrack: React.FC<CreateTrackProps> = ( { code, token } ) => {
         // fallback={ <Spinner /> } // Spinner de carregamento
       >
         <TrackSettingsPopup
+          allowDeleteTrack={ false }
           allowEditTrackName={ false }
           onHide={ () => setShowTrackSettingsPopup( false ) }
           onSettingsChange={ setQueueSettings }

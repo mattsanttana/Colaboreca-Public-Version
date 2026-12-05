@@ -199,6 +199,21 @@
   box-shadow: 0 0 24px rgba(73, 76, 128, 0.45);
 }
 
+.djprofile-mini-profile-avatar.podium-gold {
+  border-color: #e2b93b;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.38);
+}
+
+.djprofile-mini-profile-avatar.podium-silver {
+  border-color: #b8c0cc;
+  box-shadow: 0 0 18px rgba(217, 222, 229, 0.3);
+}
+
+.djprofile-mini-profile-avatar.podium-bronze {
+  border-color: #b87333;
+  box-shadow: 0 0 18px rgba(205, 127, 50, 0.34);
+}
+
 .djprofile-mini-wrapper, #djprofile-mini-wrapper {
   position: absolute;
   bottom: 10px;

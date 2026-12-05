@@ -4,6 +4,14 @@
 
 .edit-track-name-popup-control, #edit-track-name-popup-control {
   background-color: black;
+  color: #fff4c2;
+  border-color: rgba(255, 183, 3, 0.45);
+}
+
+.edit-track-name-popup-control:focus {
+  color: #fff4c2;
+  border-color: #ffda6a;
+  box-shadow: 0 0 0 0.2rem rgba(255, 183, 3, 0.2);
 }
 
 .edit-track-name-popup-footer, #edit-track-name-popup-footer {
